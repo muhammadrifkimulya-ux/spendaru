@@ -1,0 +1,56 @@
+<%- include('partials/header', { title: 'Pengaturan' }) %>
+<%- include('partials/sidebar') %>
+<div class="mx-auto max-w-xl space-y-4">
+
+  <div class="reveal sx-hero">
+    <i class="sx-ring2"></i>
+    <img src="/images/logo.png" alt="" class="sx-wm">
+    <span class="sx-badge"><i class="dot"></i>AKUN &amp; TAMPILAN</span>
+    <h1 class="sx-hero-title mt-3 text-[28px]">Pengaturan</h1>
+    <p class="sx-hero-sub mt-1">Atur tampilan, audio, dan keamanan akunmu.</p>
+  </div>
+
+  <section class="reveal sx-card p-5 space-y-4">
+    <div class="flex items-center gap-3"><span class="sx-ic"><i class="fa-solid fa-palette"></i></span><h2 class="sx-title text-lg">Tampilan</h2></div>
+    <div class="flex gap-2">
+      <button type="button" data-theme-set="light" class="flex-1 h-12 rounded-2xl border border-[color:var(--sx-line)] font-bold text-[color:var(--sx-text)] transition-all hover:-translate-y-0.5"><i class="fa-solid fa-sun mr-2 text-brand-gold"></i>Terang</button>
+      <button type="button" data-theme-set="dark" class="flex-1 h-12 rounded-2xl border border-[color:var(--sx-line)] font-bold text-[color:var(--sx-text)] transition-all hover:-translate-y-0.5"><i class="fa-solid fa-moon mr-2 text-brand-blue"></i>Gelap</button>
+    </div>
+    <label class="flex items-center justify-between gap-3 text-sm font-bold text-[color:var(--sx-ink)] p-3.5 rounded-2xl bg-[color:var(--sx-field)] border border-[color:var(--sx-line)] cursor-pointer">
+      <span>Animasi antarmuka<span class="block text-xs font-normal text-[color:var(--sx-muted)] mt-0.5">Matikan bila perangkat terasa berat.</span></span>
+      <input id="animToggle" type="checkbox" class="sx-switch">
+    </label>
+  </section>
+
+  <section class="reveal sx-card p-5 space-y-3">
+    <div class="flex items-center gap-3"><span class="sx-ic gold"><i class="fa-solid fa-headphones"></i></span><h2 class="sx-title text-lg">Audio</h2></div>
+    <p class="text-sm text-[color:var(--sx-muted)] leading-relaxed">Atur equalizer, efek, dan visualizer. Pengaturan tersimpan di perangkat ini.</p>
+    <div class="flex flex-wrap gap-2">
+      <button type="button" data-open-studio class="sx-btn"><i class="fa-solid fa-sliders"></i>Buka Studio Audio</button>
+      <button type="button" id="resetStudio" class="sx-btn-line">Atur ulang</button>
+    </div>
+  </section>
+
+  <section class="reveal sx-card p-5">
+    <div class="flex items-center gap-3 mb-4"><span class="sx-ic green"><i class="fa-solid fa-lock"></i></span><h2 class="sx-title text-lg">Ubah kata sandi</h2></div>
+    <% if (ok) { %><p role="status" class="mb-3 px-4 py-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-900/50 text-emerald-700 dark:text-emerald-300 text-sm font-semibold sx-rise"><i class="fa-solid fa-circle-check mr-2"></i>Kata sandi berhasil diubah.</p><% } %>
+    <% if (pwError) { %><p role="alert" class="mb-3 px-4 py-3 rounded-2xl bg-[#fff1f2] dark:bg-red-950/40 border border-[#ffd9dd] dark:border-red-900/50 text-[#d93848] text-sm font-semibold sx-rise"><i class="fa-solid fa-circle-exclamation mr-2"></i><%= pwError %></p><% } %>
+    <form action="/settings/password" method="post" class="space-y-3.5">
+      <label class="block sx-label">Kata sandi lama<input type="password" name="current" required autocomplete="current-password" class="sx-input mt-1.5 !font-normal"></label>
+      <label class="block sx-label">Kata sandi baru<input type="password" name="next" required minlength="6" autocomplete="new-password" class="sx-input mt-1.5 !font-normal"></label>
+      <button class="sx-btn w-full sm:w-auto">Simpan kata sandi<i class="fa-solid fa-arrow-right arrow text-xs"></i></button>
+    </form>
+  </section>
+
+  <section class="reveal sx-hero !p-5 flex items-center gap-4">
+    <i class="sx-ring2"></i>
+    <img src="/images/logo.png" alt="" class="w-16 h-16 object-contain p-2 rounded-2xl bg-white/15 border border-white/25 shrink-0">
+    <div class="text-sm"><p class="font-display font-extrabold text-base">Sosmed SMPN 2 Dukuhwaru</p><p class="text-sky-100 mt-0.5">Cerdas, Maju, Kompetitif &middot; versi 2.0</p><span class="sx-line-gold mt-2.5"></span></div>
+  </section>
+</div>
+<script>
+  window.addEventListener('DOMContentLoaded', function () {
+    document.getElementById('resetStudio').addEventListener('click', function () { try { localStorage.removeItem('audioStudio'); } catch (e) {} window.toast('Studio Audio diatur ulang. Muat ulang halaman untuk menerapkan.'); });
+  });
+</script>
+<%- include('partials/footer') %>

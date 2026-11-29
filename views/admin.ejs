@@ -1,0 +1,73 @@
+<%- include('partials/header', { title: 'Admin' }) %>
+<%- include('partials/sidebar') %>
+<div class="mx-auto max-w-5xl space-y-4">
+
+  <div class="reveal sx-hero">
+    <i class="sx-ring2"></i>
+    <img src="/images/logo.png" alt="" class="sx-wm">
+    <span class="sx-badge"><i class="dot"></i>AREA ADMINISTRATOR</span>
+    <h1 class="sx-hero-title mt-3 text-[28px] sm:text-[34px]">Panel <span class="sx-hl">admin</span></h1>
+    <p class="sx-hero-sub mt-1 max-w-lg">Pantau aktivitas portal dan kelola akun warga sekolah dengan bijak.</p>
+  </div>
+
+  <div class="reveal grid grid-cols-2 md:grid-cols-5 gap-3">
+    <% [['Pengguna', stats.users, 'fa-users', ''], ['Postingan', stats.posts, 'fa-newspaper', ''], ['Story aktif', stats.stories, 'fa-circle-play', 'gold'], ['Pesan', stats.messages, 'fa-comments', ''], ['Online', stats.online, 'fa-signal', 'green']].forEach(function(s, i){ %>
+      <div class="sx-card sx-lift p-4 sx-rise <%= i === 4 ? 'col-span-2 md:col-span-1' : '' %>" style="--i:<%= i %>">
+        <span class="sx-ic <%= s[3] %>"><i class="fa-solid <%= s[2] %>"></i></span>
+        <p class="font-display text-3xl font-extrabold mt-3 text-[color:var(--sx-ink)] tabular-nums" data-count="<%= s[1] %>"><%= s[1] %></p>
+        <p class="text-xs font-semibold text-[color:var(--sx-muted)] mt-0.5"><%= s[0] %></p>
+      </div>
+    <% }) %>
+  </div>
+
+  <section class="reveal sx-card overflow-hidden">
+    <div class="flex items-center gap-3 px-5 py-4 border-b border-[color:var(--sx-line)] bg-gradient-to-r from-[var(--sx-tint)] to-transparent">
+      <span class="sx-ic !w-10 !h-10"><i class="fa-solid fa-user-gear"></i></span>
+      <h2 class="sx-title text-lg flex-1">Kelola pengguna</h2>
+      <span class="sx-pill"><%= users.length %> akun</span>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead class="text-left text-[11px] uppercase tracking-wider text-[color:var(--sx-muted)] bg-[color:var(--sx-field)]"><tr><th class="px-5 py-3 font-bold">Pengguna</th><th class="px-3 py-3 font-bold hidden sm:table-cell">Kelas/status</th><th class="px-3 py-3 font-bold hidden sm:table-cell">Peran</th><th class="px-5 py-3 font-bold text-right">Aksi</th></tr></thead>
+        <tbody class="divide-y divide-[color:var(--sx-line)]">
+          <% users.forEach(function(u){ %>
+            <tr class="hover:bg-[color:var(--sx-tint)] transition-colors">
+              <td class="px-5 py-3"><a href="/profile/<%= u.username %>" class="flex items-center gap-3"><%- avatar(u, 'w-10 h-10 text-sm') %><span class="leading-tight min-w-0"><span class="block font-bold text-[color:var(--sx-ink)]"><%= u.name %><%- verified(u) %></span><span class="block text-xs text-[color:var(--sx-muted)]">@<%= u.username %></span><span class="block sm:hidden text-xs text-[color:var(--sx-muted)] mt-0.5"><%= u.role %> · <%= u.isAdmin ? 'Admin' : 'Pengguna' %></span></span></a></td>
+              <td class="px-3 py-3 text-[color:var(--sx-text)] hidden sm:table-cell"><%= u.role %></td>
+              <td class="px-3 py-3 hidden sm:table-cell"><span class="sx-pill <%= u.isAdmin ? 'gold' : '' %>"><%= u.isAdmin ? 'Admin' : 'Pengguna' %></span></td>
+              <td class="px-5 py-3">
+                <div class="flex justify-end gap-2">
+                  <form action="/admin/users/<%= u.id %>/verify" method="post"><button class="sx-btn-line !h-9 !text-[13px] !px-3 !rounded-xl whitespace-nowrap"><%= u.isVerified ? 'Cabut centang' : 'Beri centang' %></button></form>
+                  <% if (u.id !== me.id) { %>
+                    <form action="/admin/users/<%= u.id %>/delete" method="post" onsubmit="return confirm('Hapus akun <%= u.username %> beserta semua postingan dan pesannya?')"><button class="sx-btn-danger !h-9"><i class="fa-regular fa-trash-can text-xs"></i>Hapus</button></form>
+                  <% } %>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <p class="text-sm text-[color:var(--sx-muted)] flex gap-2 items-start"><i class="fa-solid fa-circle-info mt-0.5 text-[color:var(--sx-blue)]"></i>Untuk menghapus postingan tertentu, buka postingannya lalu ketuk ikon tong sampah (khusus admin).</p>
+</div>
+<script>
+  // Hitung naik pada angka statistik
+  window.addEventListener('DOMContentLoaded', function () {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    document.querySelectorAll('[data-count]').forEach(function (el) {
+      var end = parseInt(el.getAttribute('data-count'), 10);
+      if (!isFinite(end) || end <= 0) return;
+      var t0 = null, dur = 900;
+      function step(t) {
+        if (t0 === null) t0 = t;
+        var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = Math.round(end * e);
+        if (k < 1) requestAnimationFrame(step); else el.textContent = end;
+      }
+      el.textContent = '0';
+      requestAnimationFrame(step);
+    });
+  });
+</script>
+<%- include('partials/footer') %>

@@ -1,0 +1,54 @@
+[
+  {
+    "id": "p8f2266b756",
+    "userId": "u1",
+    "text": "",
+    "tag": "",
+    "media": [
+      {
+        "url": "/uploads/022f0957935aaccedb879489.mp3",
+        "kind": "audio",
+        "name": "audio-1766058211312.mp3",
+        "size": 3398551
+      }
+    ],
+    "likes": [
+      "u1"
+    ],
+    "comments": [
+      {
+        "id": "c9930ddce6b",
+        "userId": "u1",
+        "text": "likee!!",
+        "createdAt": "2026-11-29T10:24:29.302Z"
+      }
+    ],
+    "createdAt": "2026-11-29T10:23:44.571Z"
+  },
+  {
+    "id": "p3ca597190d",
+    "userId": "u1",
+    "text": "",
+    "tag": "#InfoSekolah",
+    "media": [
+      {
+        "url": "/uploads/c76b0fa9f769d5009597f37b.jpg",
+        "kind": "image",
+        "name": "1000252393.jpg",
+        "size": 269995
+      }
+    ],
+    "likes": [
+      "u1"
+    ],
+    "comments": [
+      {
+        "id": "c58e4cdc4ae",
+        "userId": "u1",
+        "text": "ganteng ga?",
+        "createdAt": "2026-11-29T11:38:38.198Z"
+      }
+    ],
+    "createdAt": "2026-11-29T11:38:27.483Z"
+  }
+]

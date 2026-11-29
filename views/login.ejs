@@ -1,0 +1,1043 @@
+
+<%- include('partials/header', { title: 'Masuk', bare: true }) %>
+
+<style>
+  /* ===== SCHOOL LOGIN DESIGN ===== */
+  :root {
+    --login-blue: #0878e8;
+    --login-dark: #062b57;
+    --login-gold: #f7c948;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  .login-page {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    background: #f4f7fb;
+  }
+
+  /* ===== LEFT SIDE ===== */
+  .login-hero {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 48px 7%;
+    color: white;
+    background:
+      radial-gradient(circle at 15% 15%, #2997ff 0%, transparent 38%),
+      radial-gradient(circle at 90% 80%, #0d55a6 0%, transparent 40%),
+      linear-gradient(145deg, #0b83f4, #063263 75%, #041c38);
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    background: rgba(56, 157, 255, .22);
+    filter: blur(70px);
+    pointer-events: none;
+    z-index: -1;
+    animation: glowMove 9s ease-in-out infinite alternate;
+  }
+
+  .glow-one {
+    top: -100px;
+    right: -100px;
+  }
+
+  .glow-two {
+    bottom: -130px;
+    left: -100px;
+    background: rgba(255, 207, 75, .13);
+    animation-delay: 2s;
+  }
+
+  .hero-circle {
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.11);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .circle-one {
+    width: 480px;
+    height: 480px;
+    top: 15%;
+    right: -180px;
+    animation: circleFloat 15s linear infinite;
+  }
+
+  .circle-two {
+    width: 620px;
+    height: 620px;
+    top: 5%;
+    right: -250px;
+    animation: circleFloat 22s linear infinite reverse;
+  }
+
+  .hero-top,
+  .hero-content,
+  .hero-bottom {
+    position: relative;
+    z-index: 2;
+  }
+
+  .school-brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    animation: fadeDown .8s ease both;
+  }
+
+  .school-logo {
+    width: 66px;
+    height: 66px;
+    object-fit: contain;
+    padding: 7px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 18px;
+    backdrop-filter: blur(10px);
+  }
+
+  .school-name {
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: -.3px;
+  }
+
+  .school-tagline {
+    font-size: 12px;
+    color: #d4eaff;
+    margin-top: 4px;
+    letter-spacing: 1.2px;
+  }
+
+  .hero-content {
+    max-width: 580px;
+    margin: 65px 0;
+    animation: fadeUp 1s .2s ease both;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 100px;
+    background: rgba(255,255,255,.08);
+    backdrop-filter: blur(12px);
+    font-size: 12px;
+    color: #e6f3ff;
+    margin-bottom: 26px;
+  }
+
+  .hero-badge-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #7dffbc;
+    box-shadow: 0 0 12px #7dffbc;
+  }
+
+  .hero-title {
+    font-size: clamp(36px, 4.2vw, 62px);
+    line-height: 1.13;
+    font-weight: 900;
+    letter-spacing: -2px;
+    margin: 0;
+  }
+
+  .hero-title .highlight {
+    background: linear-gradient(90deg, #fff, #a9d7ff, #ffe38a);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  .hero-description {
+    max-width: 430px;
+    margin-top: 22px;
+    font-size: 15px;
+    line-height: 1.9;
+    color: #d5eaff;
+  }
+
+  .hero-features {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+  }
+
+  .hero-feature {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 15px;
+    border: 1px solid rgba(255,255,255,.14);
+    background: rgba(255,255,255,.07);
+    backdrop-filter: blur(12px);
+    border-radius: 14px;
+    font-size: 12px;
+    transition: .3s ease;
+  }
+
+  .hero-feature:hover {
+    transform: translateY(-4px);
+    background: rgba(255,255,255,.14);
+    border-color: rgba(255,255,255,.3);
+  }
+
+  .hero-feature-icon {
+    font-size: 17px;
+  }
+
+  .hero-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    font-size: 12px;
+    color: #c9e2ff;
+    animation: fadeUp 1s .4s ease both;
+  }
+
+  .hero-bottom-line {
+    width: 48px;
+    height: 3px;
+    background: var(--login-gold);
+    border-radius: 99px;
+    margin-bottom: 10px;
+  }
+
+  .hero-watermark {
+    position: absolute;
+    width: 420px;
+    right: -100px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: .055;
+    filter: grayscale(1);
+    pointer-events: none;
+  }
+
+  /* ===== RIGHT SIDE ===== */
+  .login-main {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 30px;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 100% 0%, rgba(31,128,255,.08), transparent 35%),
+      #f7f9fc;
+  }
+
+  .login-main::before,
+  .login-main::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(12, 119, 230, .07);
+    pointer-events: none;
+  }
+
+  .login-main::before {
+    width: 400px;
+    height: 400px;
+    top: -200px;
+    right: -160px;
+  }
+
+  .login-main::after {
+    width: 300px;
+    height: 300px;
+    bottom: -170px;
+    left: -140px;
+  }
+
+  .login-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 430px;
+    animation: loginAppear .9s cubic-bezier(.2,.8,.2,1) both;
+  }
+
+  .mobile-school-brand {
+    display: none;
+  }
+
+  .login-welcome {
+    margin-bottom: 32px;
+  }
+
+  .login-mini-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #0878e8;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .login-heading {
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: -1.6px;
+    color: #10233d;
+    line-height: 1.15;
+  }
+
+  .login-subheading {
+    margin-top: 12px;
+    color: #8290a4;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .login-card {
+    background: white;
+    border: 1px solid #e9eef5;
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow:
+      0 18px 60px rgba(23, 60, 112, .07),
+      0 2px 8px rgba(23, 60, 112, .03);
+    transition: transform .35s, box-shadow .35s;
+  }
+
+  .login-card:hover {
+    box-shadow:
+      0 24px 70px rgba(23, 60, 112, .1),
+      0 2px 8px rgba(23, 60, 112, .03);
+  }
+
+  .login-label {
+    display: block;
+    color: #263950;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 9px;
+  }
+
+  .login-field {
+    position: relative;
+    margin-bottom: 21px;
+  }
+
+  .login-input-wrap {
+    position: relative;
+  }
+
+  .login-input {
+    display: block;
+    width: 100%;
+    height: 54px;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    padding: 0 16px 0 47px;
+    font-size: 14px;
+    color: #1e293b;
+    outline: none;
+    transition: all .25s ease;
+  }
+
+  .login-input::placeholder {
+    color: #a5b0c0;
+  }
+
+  .login-input:hover {
+    border-color: #c7d7eb;
+    background: #fff;
+  }
+
+  .login-input:focus {
+    background: white;
+    border-color: #1883ed;
+    box-shadow: 0 0 0 4px rgba(24,131,237,.10);
+    transform: translateY(-1px);
+  }
+
+  .login-input-icon {
+    position: absolute;
+    left: 17px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #92a4bb;
+    font-size: 15px;
+    transition: color .2s;
+    pointer-events: none;
+  }
+
+  .login-input-wrap:focus-within .login-input-icon {
+    color: #0878e8;
+  }
+
+  .password-toggle {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    color: #96a4b7;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 8px;
+    transition: .2s;
+  }
+
+  .password-toggle:hover {
+    color: #0878e8;
+    background: #edf5ff;
+  }
+
+  .password-input {
+    padding-right: 48px;
+  }
+
+  .login-error {
+    padding: 13px 15px;
+    margin-bottom: 20px;
+    border-radius: 13px;
+    background: #fff1f2;
+    border: 1px solid #ffd9dd;
+    color: #d93848;
+    font-size: 13px;
+    line-height: 1.5;
+    animation: errorShake .4s ease;
+  }
+
+  .login-submit {
+    width: 100%;
+    height: 54px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 11px;
+    border: none;
+    border-radius: 14px;
+    color: white;
+    font-weight: 800;
+    font-size: 14px;
+    cursor: pointer;
+    overflow: hidden;
+    background: linear-gradient(110deg, #0878e8, #1765d8);
+    box-shadow: 0 8px 22px rgba(8,120,232,.23);
+    transition: transform .25s, box-shadow .25s;
+  }
+
+  .login-submit::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent, rgba(255,255,255,.24), transparent);
+    transform: translateX(-120%);
+    transition: transform .65s;
+  }
+
+  .login-submit:hover::before {
+    transform: translateX(120%);
+  }
+
+  .login-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 27px rgba(8,120,232,.30);
+  }
+
+  .login-submit:active {
+    transform: scale(.985);
+  }
+
+  .login-submit-arrow {
+    transition: transform .25s;
+  }
+
+  .login-submit:hover .login-submit-arrow {
+    transform: translateX(5px);
+  }
+
+  .login-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0;
+    color: #b0bac8;
+    font-size: 11px;
+  }
+
+  .login-divider::before,
+  .login-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #edf0f5;
+  }
+
+  .register-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: #8996a8;
+  }
+
+  .register-link {
+    color: #0878e8;
+    font-weight: 800;
+    text-decoration: none;
+    transition: .2s;
+  }
+
+  .register-link:hover {
+    color: #0458b3;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .login-security {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 26px;
+    font-size: 11px;
+    color: #a1adbc;
+  }
+
+  .login-security i {
+    color: #26a879;
+  }
+
+  .login-copyright {
+    position: absolute;
+    bottom: 18px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 10px;
+    color: #b0bac8;
+  }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeDown {
+    from {
+      opacity: 0;
+      transform: translateY(-18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes loginAppear {
+    from {
+      opacity: 0;
+      transform: translateY(30px) scale(.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes glowMove {
+    from {
+      transform: translate(0, 0) scale(.9);
+    }
+    to {
+      transform: translate(-50px, 50px) scale(1.2);
+    }
+  }
+
+  @keyframes circleFloat {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes errorShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+
+  /* ===== TABLET ===== */
+  @media (max-width: 1024px) {
+    .login-page {
+      grid-template-columns: .9fr 1.1fr;
+    }
+
+    .login-hero {
+      padding: 38px 6%;
+    }
+
+    .hero-title {
+      font-size: 42px;
+    }
+
+    .hero-features {
+      gap: 8px;
+    }
+
+    .hero-feature {
+      padding: 10px 12px;
+    }
+
+    .login-main {
+      padding: 35px 25px;
+    }
+  }
+
+  /* ===== MOBILE ===== */
+  @media (max-width: 760px) {
+    .login-page {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .login-hero {
+      min-height: auto;
+      padding: 24px 24px 35px;
+      border-radius: 0 0 28px 28px;
+    }
+
+    .school-logo {
+      width: 51px;
+      height: 51px;
+      border-radius: 14px;
+    }
+
+    .school-name {
+      font-size: 15px;
+    }
+
+    .school-tagline {
+      font-size: 10px;
+    }
+
+    .hero-content {
+      margin: 38px 0 0;
+    }
+
+    .hero-badge {
+      margin-bottom: 15px;
+      font-size: 10px;
+      padding: 8px 12px;
+    }
+
+    .hero-title {
+      font-size: clamp(29px, 8vw, 43px);
+      letter-spacing: -1.3px;
+    }
+
+    .hero-description {
+      font-size: 13px;
+      margin-top: 13px;
+      line-height: 1.75;
+    }
+
+    .hero-features {
+      margin-top: 20px;
+    }
+
+    .hero-feature {
+      font-size: 10px;
+      padding: 9px 11px;
+      border-radius: 11px;
+    }
+
+    .hero-bottom {
+      display: none;
+    }
+
+    .hero-watermark {
+      width: 250px;
+      right: -90px;
+      top: 55%;
+    }
+
+    .hero-circle.circle-one {
+      width: 300px;
+      height: 300px;
+      right: -180px;
+      top: 10%;
+    }
+
+    .hero-circle.circle-two {
+      width: 400px;
+      height: 400px;
+      right: -230px;
+      top: 0;
+    }
+
+    .login-main {
+      flex: 1;
+      min-height: 500px;
+      padding: 36px 22px 65px;
+      background: #f7f9fc;
+    }
+
+    .login-container {
+      max-width: 460px;
+    }
+
+    .login-heading {
+      font-size: 32px;
+    }
+
+    .login-welcome {
+      margin-bottom: 25px;
+    }
+
+    .login-card {
+      padding: 24px 20px;
+      border-radius: 20px;
+    }
+
+    .login-copyright {
+      bottom: 16px;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .login-hero {
+      padding: 20px 18px 28px;
+    }
+
+    .hero-title {
+      font-size: 29px;
+    }
+
+    .hero-features {
+      gap: 7px;
+    }
+
+    .hero-feature {
+      padding: 8px;
+    }
+
+    .login-main {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+
+    .login-card {
+      padding: 20px 16px;
+    }
+  }
+
+  /* Reduce animation for users who prefer it */
+  @media (prefers-reduced-motion: reduce) {
+    .login-page *,
+    .login-page *::before,
+    .login-page *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+    }
+  }
+</style>
+
+<main class="login-page">
+
+  <!-- LEFT PANEL -->
+  <section class="login-hero">
+
+    <div class="hero-glow glow-one"></div>
+    <div class="hero-glow glow-two"></div>
+    <div class="hero-circle circle-one"></div>
+    <div class="hero-circle circle-two"></div>
+
+    <img src="/images/logo.png" alt="" class="hero-watermark">
+
+    <!-- School Identity -->
+    <div class="hero-top">
+      <div class="school-brand">
+        <img
+          src="/images/logo.png"
+          alt="Logo SMP Negeri 2 Dukuhwaru"
+          class="school-logo"
+        >
+        <div>
+          <div class="school-name">
+            SMP Negeri 2 Dukuhwaru
+          </div>
+          <div class="school-tagline">
+            CERDAS · MAJU · KOMPETITIF
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        PORTAL DIGITAL SEKOLAH
+      </div>
+
+      <h1 class="hero-title">
+        Satu ruang untuk
+        <span class="highlight">berkoneksi</span>
+        dan berkembang.
+      </h1>
+
+      <p class="hero-description">
+        Terhubung dengan teman, guru, dan seluruh aktivitas sekolah.
+        Bagikan momen, ikuti informasi terbaru, dan jadilah bagian
+        dari komunitas digital sekolah.
+      </p>
+
+      <div class="hero-features">
+        <div class="hero-feature">
+          <span class="hero-feature-icon">✦</span>
+          Media Sosial Sekolah
+        </div>
+
+        <div class="hero-feature">
+          <span class="hero-feature-icon">◉</span>
+          Komunikasi Realtime
+        </div>
+
+        <div class="hero-feature">
+          <span class="hero-feature-icon">↗</span>
+          Ruang Kreativitas
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Hero -->
+    <div class="hero-bottom">
+      <div>
+        <div class="hero-bottom-line"></div>
+        <p>Gunakan dengan bijak, ciptakan lingkungan digital positif.</p>
+      </div>
+
+      <div>EST. SCHOOL DIGITAL</div>
+    </div>
+
+  </section>
+
+
+  <!-- RIGHT PANEL -->
+  <section class="login-main">
+
+    <div class="login-container">
+
+      <!-- Mobile Brand -->
+      <div class="mobile-school-brand">
+        <img src="/images/logo.png" alt="Logo sekolah">
+      </div>
+
+      <!-- Welcome -->
+      <div class="login-welcome">
+        <div class="login-mini-badge">
+          <i class="fa-solid fa-graduation-cap"></i>
+          STUDENT PORTAL
+        </div>
+
+        <h2 class="login-heading">
+          Selamat datang!
+        </h2>
+
+        <p class="login-subheading">
+          Masuk ke akunmu dan lanjutkan aktivitas di portal sekolah.
+        </p>
+      </div>
+
+      <!-- Login Card -->
+      <div class="login-card">
+
+        <% if (error) { %>
+          <div role="alert" class="login-error">
+            <i class="fa-solid fa-circle-exclamation mr-2"></i>
+            <%= error %>
+          </div>
+        <% } %>
+
+        <form action="/login" method="post" id="loginForm">
+
+          <!-- Username -->
+          <div class="login-field">
+            <label for="username" class="login-label">
+              Username
+            </label>
+
+            <div class="login-input-wrap">
+              <i class="fa-solid fa-user login-input-icon"></i>
+
+              <input
+                id="username"
+                name="username"
+                value="<%= values.username || '' %>"
+                type="text"
+                required
+                autocomplete="username"
+                autofocus
+                placeholder="Masukkan username kamu"
+                class="login-input"
+              >
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="login-field">
+            <label for="password" class="login-label">
+              Kata sandi
+            </label>
+
+            <div class="login-input-wrap">
+              <i class="fa-solid fa-lock login-input-icon"></i>
+
+              <input
+                id="password"
+                name="password"
+                type="password"
+                required
+                autocomplete="current-password"
+                placeholder="Masukkan kata sandi"
+                class="login-input password-input"
+              >
+
+              <button
+                type="button"
+                id="togglePassword"
+                class="password-toggle"
+                aria-label="Tampilkan kata sandi"
+              >
+                <i class="fa-solid fa-eye" id="eyeIcon"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" class="login-submit">
+            <span>Masuk ke Portal</span>
+            <i class="fa-solid fa-arrow-right login-submit-arrow"></i>
+          </button>
+
+        </form>
+
+        <div class="login-divider">
+          ATAU
+        </div>
+
+        <div class="register-box">
+          Belum punya akun?
+          <a href="/register" class="register-link">
+            Daftar sekarang
+            <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-xs"></i>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- Security -->
+      <div class="login-security">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span>Informasi akunmu terlindungi. Gunakan akun secara bertanggung jawab.</span>
+      </div>
+
+    </div>
+
+    <div class="login-copyright">
+      © <%= new Date().getFullYear() %> SMP Negeri 2 Dukuhwaru · Digital School Platform
+    </div>
+
+  </section>
+
+</main>
+
+
+<script>
+  // ===== PASSWORD VISIBILITY =====
+  const togglePassword = document.getElementById('togglePassword');
+  const passwordInput = document.getElementById('password');
+  const eyeIcon = document.getElementById('eyeIcon');
+
+  if (togglePassword && passwordInput && eyeIcon) {
+    togglePassword.addEventListener('click', function () {
+      const isPassword = passwordInput.type === 'password';
+
+      passwordInput.type = isPassword ? 'text' : 'password';
+
+      eyeIcon.classList.toggle('fa-eye', !isPassword);
+      eyeIcon.classList.toggle('fa-eye-slash', isPassword);
+
+      togglePassword.setAttribute(
+        'aria-label',
+        isPassword ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'
+      );
+    });
+  }
+
+  // ===== DEMO ACCOUNT SUPPORT =====
+  document.querySelectorAll('[data-demo]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      const data = button.dataset.demo.split('|');
+
+      const username = document.getElementById('username');
+      const password = document.getElementById('password');
+
+      if (username && password) {
+        username.value = data[0] || '';
+        password.value = data[1] || '';
+
+        password.focus();
+      }
+    });
+  });
+
+  // ===== INPUT ANIMATION =====
+  document.querySelectorAll('.login-input').forEach(function (input) {
+    input.addEventListener('focus', function () {
+      input.closest('.login-input-wrap')?.classList.add('is-focused');
+    });
+
+    input.addEventListener('blur', function () {
+      input.closest('.login-input-wrap')?.classList.remove('is-focused');
+    });
+  });
+</script>
+
+<%- include('partials/footer', { bare: true }) %>
+

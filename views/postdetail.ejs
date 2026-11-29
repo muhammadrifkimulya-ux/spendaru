@@ -1,0 +1,7 @@
+<%- include('partials/header', { title: 'Postingan' }) %>
+<%- include('partials/sidebar') %>
+<div class="mx-auto max-w-[640px] space-y-3">
+  <a href="/feed" class="sx-rise group inline-flex items-center gap-2 h-10 pl-3 pr-4 rounded-full text-sm font-bold bg-[color:var(--sx-card)] border border-[color:var(--sx-line)] text-[color:var(--sx-text)] hover:border-[color:var(--sx-blue)] hover:text-[color:var(--sx-blue)] transition-colors"><i class="fa-solid fa-arrow-left transition-transform group-hover:-translate-x-1"></i>Kembali</a>
+  <div class="reveal"><%- postHtml %></div>
+</div>
+<%- include('partials/footer') %>

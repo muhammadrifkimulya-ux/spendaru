@@ -1,0 +1,113 @@
+<%- include('partials/header', { title: 'Beranda' }) %>
+<%- include('partials/sidebar') %>
+<% if (!q && !tag) { %><button id="newPill" type="button" class="hidden fixed top-[4.25rem] left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full text-white shadow-xl text-sm font-bold bg-gradient-to-r from-[#0878e8] to-[#1765d8] ring-4 ring-white/40 dark:ring-black/20"><i class="fa-solid fa-arrow-up mr-1.5"></i><span></span></button><% } %>
+<div class="mx-auto max-w-[1000px] grid xl:grid-cols-[minmax(0,640px)_320px] gap-6 justify-center">
+  <section class="space-y-4 min-w-0" aria-label="Linimasa">
+
+    <!-- Sapaan -->
+    <% if (!q && !tag) { %>
+    <div class="reveal sx-hero">
+      <i class="sx-ring2"></i>
+      <img src="/images/logo.png" alt="" class="sx-wm">
+      <span class="sx-badge"><i class="dot"></i>PORTAL DIGITAL SEKOLAH</span>
+      <h1 class="sx-hero-title mt-4 text-[26px] sm:text-[32px]">Halo, <span class="sx-hl"><%= me.name.split(' ')[0] %></span>!<br class="sm:hidden"> Ada kabar apa hari ini?</h1>
+      <p class="sx-hero-sub mt-2 max-w-md">Bagikan momen, ikuti informasi terbaru, dan jadilah bagian dari komunitas digital sekolah.</p>
+      <div class="mt-4 flex flex-wrap gap-2">
+        <a href="/explore" class="sx-glass"><span>✦</span>Jelajah</a>
+        <a href="/reels" class="sx-glass"><span>◉</span>Reels</a>
+        <a href="/chat" class="sx-glass"><span>↗</span>Chat</a>
+      </div>
+    </div>
+    <% } %>
+
+    <div class="reveal sx-card p-3">
+      <div id="storyBar" class="flex gap-3 overflow-x-auto no-scrollbar min-h-[96px]" aria-label="Story"></div>
+    </div>
+
+    <form id="composer" class="reveal sx-card p-4">
+      <div class="flex gap-3">
+        <span class="sx-avatar-ring self-start"><%- avatar(me, 'w-11 h-11') %></span>
+        <label class="flex-1 min-w-0"><span class="sr-only">Tulis status</span>
+          <textarea name="text" rows="3" maxlength="500" placeholder="Apa kabar sekolah hari ini, <%= me.name.split(' ')[0] %>?" class="w-full resize-none bg-transparent outline-none placeholder:text-slate-400 text-[color:var(--sx-ink)] pt-1.5"></textarea>
+        </label>
+      </div>
+      <div id="attachList" class="mt-2 space-y-2"></div>
+      <div class="mt-2 pt-3 border-t border-[color:var(--sx-line)] flex flex-wrap items-center gap-1.5">
+        <button type="button" data-pick="image" class="sx-act"><i class="fa-regular fa-image text-emerald-500"></i>Foto</button>
+        <button type="button" data-pick="video" class="sx-act"><i class="fa-solid fa-film text-brand-red"></i>Video</button>
+        <button type="button" data-pick="audio" class="sx-act"><i class="fa-solid fa-music text-violet-500"></i>Audio</button>
+        <button type="button" data-pick="file" class="sx-act"><i class="fa-solid fa-paperclip text-brand-blue"></i>File</button>
+        <input id="pick-image" type="file" accept="image/*" multiple class="sr-only">
+        <input id="pick-video" type="file" accept="video/*" class="sr-only">
+        <input id="pick-audio" type="file" accept="audio/*" class="sr-only">
+        <input id="pick-file" type="file" class="sr-only">
+        <select name="tag" aria-label="Pilih tagar" class="sx-input !h-10 !w-auto !rounded-xl !text-sm ml-auto !py-0 cursor-pointer">
+          <option value="">Tanpa tagar</option>
+          <% TAGS.forEach(function(t){ %><option value="<%= t %>"><%= t %></option><% }) %>
+        </select>
+        <button type="submit" class="sx-btn !h-10 !px-5 disabled:opacity-50"><i class="fa-solid fa-paper-plane text-xs"></i>Terbitkan</button>
+      </div>
+    </form>
+
+    <nav class="reveal flex gap-2 overflow-x-auto no-scrollbar py-1 px-0.5 -mx-0.5" aria-label="Filter tagar">
+      <% const chip = (on) => on ? 'chip-on' : ''; %>
+      <a href="/feed" class="sx-chip <%= chip(!tag && !q) %>">Semua</a>
+      <% TAGS.forEach(function(t){ %><a href="/feed?tag=<%= encodeURIComponent(t) %>" class="sx-chip <%= chip(tag === t) %>"><%= t %></a><% }) %>
+    </nav>
+
+    <% if (q) { %>
+      <div class="sx-card p-4 sx-rise">
+        <p class="font-display font-extrabold text-[color:var(--sx-ink)]"><i class="fa-solid fa-magnifying-glass text-[color:var(--sx-blue)] mr-2"></i>Hasil pencarian "<%= q %>"</p>
+        <% if (foundUsers.length) { %>
+          <ul class="mt-3 flex flex-wrap gap-2">
+            <% foundUsers.forEach(function(u){ %><li><a href="/profile/<%= u.username %>" class="sx-lift flex items-center gap-2 pl-1.5 pr-3 py-1.5 rounded-full bg-[color:var(--sx-field)] border border-[color:var(--sx-line)] text-sm font-semibold text-[color:var(--sx-text)]"><%- avatar(u, 'w-7 h-7 text-xs') %><%= u.name %><%- verified(u) %></a></li><% }) %>
+          </ul>
+        <% } %>
+        <p class="text-sm text-[color:var(--sx-muted)] mt-2"><%= total %> postingan cocok.</p>
+      </div>
+    <% } %>
+
+    <% if (total === 0) { %>
+      <div id="emptyFeed" class="reveal sx-dash">
+        <div class="sx-dash-icon"><i class="fa-solid fa-newspaper"></i></div>
+        <b>Belum ada postingan.</b>
+        <small>Jadilah yang pertama membagikan kabar sekolah di kolom atas.</small>
+      </div>
+    <% } %>
+    <div id="posts" class="space-y-4" data-infinite data-query="<%= queryString %>" data-next="<%= next %>" data-done="<%= done %>"><%- postsHtml %></div>
+  </section>
+
+  <aside class="hidden xl:block space-y-4 sticky top-20 self-start" aria-label="Widget">
+    <section class="reveal sx-hero !p-5">
+      <i class="sx-ring2"></i>
+      <img src="/images/logo-kecil.png" alt="" class="sx-wm !w-32">
+      <h2 class="font-display font-extrabold flex items-center gap-2"><span class="sx-ic !w-9 !h-9 !rounded-xl !text-brand-gold !bg-white/15"><i class="fa-solid fa-bullhorn text-sm"></i></span>Pengumuman Sekolah</h2>
+      <span class="sx-line-gold mt-3"></span>
+      <ul class="mt-3 space-y-2.5 text-sm text-blue-50">
+        <li class="flex gap-2.5"><i class="fa-solid fa-circle text-[6px] mt-2 text-brand-gold"></i>Upacara bendera setiap Senin pukul 07.00.</li>
+        <li class="flex gap-2.5"><i class="fa-solid fa-circle text-[6px] mt-2 text-brand-gold"></i>Kirim karya ke Bu Sari untuk dimuat di mading.</li>
+        <li class="flex gap-2.5"><i class="fa-solid fa-circle text-[6px] mt-2 text-brand-gold"></i>Cek tagar #OSIS untuk jadwal rapat terbaru.</li>
+      </ul>
+    </section>
+    <section class="reveal sx-card p-4">
+      <h2 class="sx-title flex items-center gap-2"><i class="fa-solid fa-fire text-orange-500"></i>Tagar ramai</h2>
+      <% if (!trending.length) { %><p class="text-sm text-[color:var(--sx-muted)] mt-2">Belum ada tagar.</p><% } %>
+      <ul class="mt-2 divide-y divide-[color:var(--sx-line)]">
+        <% trending.forEach(function(t, i){ %><li><a href="/feed?tag=<%= encodeURIComponent(t[0]) %>" class="group flex items-center gap-3 py-2.5 text-sm text-[color:var(--sx-text)] hover:text-[color:var(--sx-blue)] transition-colors"><span class="w-6 h-6 rounded-lg grid place-items-center text-[11px] font-extrabold bg-[color:var(--sx-tint)] text-[color:var(--sx-blue)] group-hover:bg-[color:var(--sx-blue)] group-hover:text-white transition-colors"><%= i + 1 %></span><span class="flex-1 font-bold"><%= t[0] %></span><span class="text-xs text-[color:var(--sx-muted)]"><%= t[1] %> postingan</span></a></li><% }) %>
+      </ul>
+    </section>
+    <section class="reveal sx-card p-4">
+      <h2 class="sx-title flex items-center gap-2"><i class="fa-solid fa-user-group text-[color:var(--sx-blue)]"></i>Saran teman</h2>
+      <% if (!suggestions.length) { %><p class="text-sm text-[color:var(--sx-muted)] mt-2">Belum ada pengguna lain. Ajak temanmu mendaftar.</p><% } %>
+      <ul class="mt-3 space-y-3">
+        <% suggestions.forEach(function(u){ %>
+          <li class="flex items-center gap-3"><%- avatar(u, 'w-10 h-10') %>
+            <span class="min-w-0 flex-1 leading-tight"><span class="block text-sm font-bold truncate text-[color:var(--sx-ink)]"><%= u.name %><%- verified(u) %></span><span class="block text-xs text-[color:var(--sx-muted)] truncate"><%= u.role %></span></span>
+            <a href="/chat?u=<%= u.id %>" class="text-xs font-bold px-3.5 py-1.5 rounded-full border border-[color:var(--sx-blue)] text-[color:var(--sx-blue)] hover:bg-[color:var(--sx-blue)] hover:text-white transition-colors">Chat</a>
+          </li>
+        <% }) %>
+      </ul>
+    </section>
+  </aside>
+</div>
+<%- include('partials/footer') %>

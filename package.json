@@ -1,0 +1,22 @@
+{
+  "name": "sosmed-smpn2-dukuhwaru",
+  "version": "2.0.0",
+  "description": "Sosmed SMPN 2 Dukuhwaru - media sosial sekolah realtime (Express, EJS, Socket.IO, GSAP)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "zip": "node buat-zip.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "gsap": "^3.15.1",
+    "multer": "^2.5.0",
+    "socket.io": "^4.8.4"
+  }
+}

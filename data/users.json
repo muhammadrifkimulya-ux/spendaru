@@ -1,0 +1,16 @@
+[
+  {
+    "id": "u1",
+    "username": "admin",
+    "password": "fe9a1672eca9870523f688b7817820f2:fe6bc4e1227d3c161d2f7005c32ec8b106b818c0f6c44a08e0e228cbe4092f4638ec3e961f2574b63082586bd609fcff8514ff4a8b7c2224306f5867ed10bde8",
+    "name": "rifki",
+    "role": "Admin / OSIS",
+    "bio": "Akun resmi Sosmed SMPN 2 Dukuhwaru. Cerdas, Maju, Kompetitif.",
+    "avatar": "/uploads/31c01d594b690ae0050d227a.jpg",
+    "banner": "/uploads/dd3e770a9b173d0bd8846c36.jpg",
+    "isVerified": true,
+    "isAdmin": true,
+    "saved": [],
+    "createdAt": "2026-11-29T10:12:43.448Z"
+  }
+]

@@ -1,0 +1,88 @@
+<%
+  const items = [
+    ['feed', '/feed', 'fa-solid fa-house', 'Beranda'],
+    ['explore', '/explore', 'fa-regular fa-compass', 'Jelajah'],
+    ['reels', '/reels', 'fa-solid fa-clapperboard', 'Reels'],
+    ['chat', '/chat', 'fa-regular fa-comments', 'Chat'],
+    ['notifications', '/notifications', 'fa-regular fa-bell', 'Notifikasi'],
+    ['saved', '/saved', 'fa-regular fa-bookmark', 'Tersimpan']
+  ];
+  const navCls = (k) => 'sx-nav-item' + (active === k ? ' is-active' : '');
+  const tabCls = (k) => 'sx-tab-item flex flex-col items-center gap-0.5 py-2 ' + (active === k ? 'is-active text-[color:var(--sx-blue)] font-bold' : 'text-[color:var(--sx-muted)]');
+%>
+<aside class="sx-side hidden lg:flex fixed left-0 top-14 bottom-0 w-64 flex-col gap-3 p-4 overflow-y-auto">
+
+  <!-- Identitas sekolah -->
+  <div class="reveal sx-hero !rounded-[22px] !p-4">
+    <i class="sx-ring2"></i>
+    <img src="/images/logo.png" alt="" class="sx-wm">
+    <div class="flex items-center gap-3">
+      <img src="/images/logo.png" alt="Logo SMP Negeri 2 Dukuhwaru Tegal" class="w-12 h-12 object-contain p-1.5 rounded-2xl bg-white/15 border border-white/25 backdrop-blur">
+      <div class="leading-tight min-w-0">
+        <p class="font-display font-extrabold text-[15px] tracking-tight">SMP Negeri 2 Dukuhwaru</p>
+        <p class="text-[9px] tracking-[.2em] text-sky-100 mt-1 font-semibold">CERDAS · MAJU · KOMPETITIF</p>
+      </div>
+    </div>
+  </div>
+
+  <a href="/profile/<%= me.username %>" class="reveal sx-lift flex items-center gap-3 p-3 rounded-2xl bg-[color:var(--sx-field)] border border-[color:var(--sx-line)]">
+    <span class="sx-avatar-ring"><%- avatar(me, 'w-11 h-11') %></span>
+    <span class="min-w-0 leading-tight">
+      <span class="block font-bold truncate text-[color:var(--sx-ink)]"><%= me.name %><%- verified(me) %></span>
+      <span class="block text-xs text-[color:var(--sx-muted)] truncate">@<%= me.username %></span>
+    </span>
+  </a>
+
+  <nav class="flex flex-col gap-0.5" aria-label="Menu utama">
+    <% items.forEach(function(it){ %>
+      <a href="<%= it[1] %>" class="reveal <%= navCls(it[0]) %>"<%- active === it[0] ? ' aria-current="page"' : '' %>>
+        <i class="<%= it[2] %> w-5 text-center"></i><span class="flex-1"><%= it[3] %></span>
+        <% if (it[0] === 'chat') { %><span data-chat-badge class="<%= unreadChat ? '' : 'hidden' %> min-w-[1.25rem] h-5 px-1.5 rounded-full bg-brand-red text-white text-[11px] font-bold grid place-items-center"><%= unreadChat %></span><% } %>
+      </a>
+    <% }) %>
+    <button type="button" data-open-studio class="reveal sx-nav-item text-left"><i class="fa-solid fa-sliders w-5 text-center"></i>Studio Audio</button>
+    <a href="/profile" class="reveal sx-btn !h-12 my-2 w-full <%= active === 'profile' ? 'ring-2 ring-[color:var(--sx-gold)] ring-offset-2 ring-offset-[color:var(--sx-card)]' : '' %>"><i class="fa-solid fa-user"></i>Lihat Profil<i class="fa-solid fa-arrow-right arrow text-xs"></i></a>
+    <a href="/settings" class="reveal <%= navCls('settings') %>"><i class="fa-solid fa-gear w-5 text-center"></i>Pengaturan</a>
+    <% if (me.isAdmin) { %><a href="/admin" class="reveal <%= navCls('admin') %>"><i class="fa-solid fa-shield-halved w-5 text-center"></i>Admin</a><% } %>
+  </nav>
+
+  <form action="/logout" method="post" class="mt-auto">
+    <div class="sx-shimmer-line w-10 mb-3 mx-3"></div>
+    <button class="sx-nav-item sx-nav-danger w-full"><i class="fa-solid fa-arrow-right-from-bracket w-5 text-center"></i>Keluar</button>
+  </form>
+</aside>
+
+<nav class="sx-tabbar lg:hidden fixed inset-x-0 bottom-0 z-40 safe-bottom" aria-label="Menu utama">
+  <div class="grid grid-cols-5 items-end text-[11px]">
+    <a href="/feed" class="<%= tabCls('feed') %>"><i class="fa-solid fa-house text-lg"></i>Beranda</a>
+    <a href="/explore" class="<%= tabCls('explore') %>"><i class="fa-regular fa-compass text-lg"></i>Jelajah</a>
+    <a href="/profile" class="flex flex-col items-center gap-0.5 pb-2 -mt-5 text-[color:var(--sx-blue)] font-bold">
+      <span class="sx-fab w-[52px] h-[52px] grid place-items-center rounded-full text-white ring-4 ring-[color:var(--sx-card)]"><i class="fa-solid fa-user text-lg"></i></span>Profil
+    </a>
+    <a href="/chat" class="<%= tabCls('chat') %> relative"><i class="fa-regular fa-comments text-lg"></i>Chat
+      <span data-chat-badge class="<%= unreadChat ? '' : 'hidden' %> absolute top-1 right-[22%] min-w-[1rem] h-4 px-1 rounded-full bg-brand-red text-white text-[10px] font-bold grid place-items-center"><%= unreadChat %></span></a>
+    <button type="button" id="openMenu" class="sx-tab-item flex flex-col items-center gap-0.5 py-2 text-[color:var(--sx-muted)]"><i class="fa-solid fa-bars text-lg"></i>Menu</button>
+  </div>
+</nav>
+
+<dialog id="menuSheet" class="lg:hidden m-0 mt-auto w-full max-w-none rounded-t-[28px] p-0">
+  <div class="p-5 pb-8">
+    <div class="w-10 h-1 rounded-full bg-slate-300 dark:bg-slate-600 mx-auto mb-4"></div>
+    <div class="flex items-center gap-3 mb-4">
+      <img src="/images/logo.png" alt="" class="w-11 h-11 object-contain">
+      <div class="leading-tight"><p class="font-display font-extrabold text-[color:var(--sx-ink)]">SMP Negeri 2 Dukuhwaru</p><p class="text-[10px] tracking-[.2em] text-[color:var(--sx-blue)] font-bold mt-0.5">CERDAS · MAJU · KOMPETITIF</p></div>
+    </div>
+    <div class="grid grid-cols-3 gap-3 text-center text-sm">
+      <a href="/reels" class="sx-sheet-link"><i class="fa-solid fa-clapperboard text-xl text-brand-blue block mb-1.5"></i>Reels</a>
+      <a href="/notifications" class="sx-sheet-link"><i class="fa-regular fa-bell text-xl text-brand-blue block mb-1.5"></i>Notifikasi</a>
+      <a href="/saved" class="sx-sheet-link"><i class="fa-regular fa-bookmark text-xl text-brand-blue block mb-1.5"></i>Tersimpan</a>
+      <button type="button" data-open-studio class="sx-sheet-link"><i class="fa-solid fa-sliders text-xl text-brand-blue block mb-1.5"></i>Studio Audio</button>
+      <a href="/settings" class="sx-sheet-link"><i class="fa-solid fa-gear text-xl text-brand-blue block mb-1.5"></i>Pengaturan</a>
+      <% if (me.isAdmin) { %><a href="/admin" class="sx-sheet-link"><i class="fa-solid fa-shield-halved text-xl text-brand-blue block mb-1.5"></i>Admin</a><% } %>
+      <form action="/logout" method="post"><button class="sx-sheet-link w-full h-full !bg-red-50 dark:!bg-red-950/40 !border-red-100 dark:!border-red-900/50 text-brand-red"><i class="fa-solid fa-arrow-right-from-bracket text-xl block mb-1.5"></i>Keluar</button></form>
+    </div>
+  </div>
+</dialog>
+
+<div class="lg:pl-64 pt-14 min-h-screen">
+<main class="px-3 sm:px-5 py-5 pb-28 lg:pb-8">

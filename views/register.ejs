@@ -1,0 +1,1219 @@
+
+<%- include('partials/header', { title: 'Daftar', bare: true }) %>
+
+<style>
+  :root {
+    --reg-blue: #0878e8;
+    --reg-dark: #062b57;
+    --reg-gold: #f7c948;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  .register-page {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    background: #f4f7fb;
+  }
+
+  /* LEFT PANEL */
+  .register-hero {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 48px 7%;
+    color: #fff;
+    background:
+      radial-gradient(circle at 15% 15%, #2997ff 0%, transparent 38%),
+      radial-gradient(circle at 90% 80%, #0d55a6 0%, transparent 40%),
+      linear-gradient(145deg, #0b83f4, #063263 75%, #041c38);
+  }
+
+  .reg-glow {
+    position: absolute;
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    filter: blur(70px);
+    background: rgba(56,157,255,.22);
+    pointer-events: none;
+    z-index: -1;
+    animation: regGlow 9s ease-in-out infinite alternate;
+  }
+
+  .reg-glow-one {
+    top: -100px;
+    right: -100px;
+  }
+
+  .reg-glow-two {
+    bottom: -130px;
+    left: -100px;
+    background: rgba(255,207,75,.13);
+    animation-delay: 2s;
+  }
+
+  .reg-circle {
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.11);
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .reg-circle-one {
+    width: 480px;
+    height: 480px;
+    top: 15%;
+    right: -180px;
+    animation: regRotate 18s linear infinite;
+  }
+
+  .reg-circle-two {
+    width: 620px;
+    height: 620px;
+    top: 5%;
+    right: -250px;
+    animation: regRotate 24s linear infinite reverse;
+  }
+
+  .reg-watermark {
+    position: absolute;
+    width: 420px;
+    right: -100px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: .055;
+    filter: grayscale(1);
+    pointer-events: none;
+  }
+
+  .reg-brand,
+  .reg-hero-content,
+  .reg-hero-footer {
+    position: relative;
+    z-index: 2;
+  }
+
+  .reg-brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    animation: regFadeDown .8s ease both;
+  }
+
+  .reg-logo {
+    width: 66px;
+    height: 66px;
+    object-fit: contain;
+    padding: 7px;
+    border-radius: 18px;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.2);
+    backdrop-filter: blur(10px);
+  }
+
+  .reg-school-name {
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.35;
+  }
+
+  .reg-school-tag {
+    font-size: 12px;
+    color: #d4eaff;
+    margin-top: 4px;
+    letter-spacing: 1.2px;
+  }
+
+  .reg-hero-content {
+    max-width: 570px;
+    margin: 65px 0;
+    animation: regFadeUp 1s .2s ease both;
+  }
+
+  .reg-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 15px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 100px;
+    background: rgba(255,255,255,.08);
+    backdrop-filter: blur(12px);
+    font-size: 12px;
+    color: #e6f3ff;
+    margin-bottom: 26px;
+  }
+
+  .reg-badge-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #7dffbc;
+    box-shadow: 0 0 12px #7dffbc;
+  }
+
+  .reg-hero-title {
+    font-size: clamp(36px, 4.2vw, 62px);
+    line-height: 1.13;
+    font-weight: 900;
+    letter-spacing: -2px;
+    margin: 0;
+  }
+
+  .reg-highlight {
+    background: linear-gradient(90deg, #fff, #a9d7ff, #ffe38a);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  .reg-hero-description {
+    max-width: 430px;
+    margin-top: 22px;
+    font-size: 15px;
+    line-height: 1.9;
+    color: #d5eaff;
+  }
+
+  .reg-benefits {
+    display: grid;
+    gap: 12px;
+    margin-top: 30px;
+    max-width: 380px;
+  }
+
+  .reg-benefit {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px 16px;
+    border-radius: 15px;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.13);
+    backdrop-filter: blur(12px);
+    transition: .3s ease;
+  }
+
+  .reg-benefit:hover {
+    transform: translateX(5px);
+    background: rgba(255,255,255,.13);
+  }
+
+  .reg-benefit-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: rgba(255,255,255,.12);
+    font-size: 16px;
+  }
+
+  .reg-benefit strong {
+    display: block;
+    font-size: 13px;
+  }
+
+  .reg-benefit small {
+    display: block;
+    margin-top: 3px;
+    font-size: 11px;
+    color: #c9e2ff;
+  }
+
+  .reg-hero-footer {
+    font-size: 12px;
+    color: #c9e2ff;
+    animation: regFadeUp 1s .4s ease both;
+  }
+
+  .reg-footer-line {
+    width: 48px;
+    height: 3px;
+    background: var(--reg-gold);
+    border-radius: 99px;
+    margin-bottom: 10px;
+  }
+
+  /* RIGHT SIDE */
+  .register-main {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 45px 32px;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 100% 0%, rgba(31,128,255,.08), transparent 35%),
+      #f7f9fc;
+  }
+
+  .register-main::before,
+  .register-main::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(12,119,230,.07);
+    pointer-events: none;
+  }
+
+  .register-main::before {
+    width: 400px;
+    height: 400px;
+    top: -200px;
+    right: -160px;
+  }
+
+  .register-main::after {
+    width: 300px;
+    height: 300px;
+    bottom: -170px;
+    left: -140px;
+  }
+
+  .register-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 490px;
+    animation: regAppear .9s cubic-bezier(.2,.8,.2,1) both;
+  }
+
+  .reg-welcome {
+    margin-bottom: 25px;
+  }
+
+  .reg-mini-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #0878e8;
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .reg-heading {
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    color: #10233d;
+    line-height: 1.15;
+  }
+
+  .reg-subheading {
+    margin-top: 10px;
+    color: #8290a4;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  /* CARD */
+  .reg-card {
+    background: #fff;
+    border: 1px solid #e9eef5;
+    border-radius: 24px;
+    padding: 27px;
+    box-shadow:
+      0 18px 60px rgba(23,60,112,.07),
+      0 2px 8px rgba(23,60,112,.03);
+    transition: box-shadow .3s;
+  }
+
+  .reg-card:hover {
+    box-shadow: 0 24px 70px rgba(23,60,112,.1);
+  }
+
+  .reg-field {
+    margin-bottom: 17px;
+  }
+
+  .reg-label {
+    display: block;
+    color: #263950;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .reg-input-wrap {
+    position: relative;
+  }
+
+  .reg-input-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #92a4bb;
+    font-size: 14px;
+    pointer-events: none;
+    transition: color .2s;
+  }
+
+  .reg-input {
+    display: block;
+    width: 100%;
+    height: 49px;
+    border-radius: 13px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    padding: 0 15px 0 44px;
+    color: #1e293b;
+    font-size: 13px;
+    outline: none;
+    transition: all .25s ease;
+  }
+
+  .reg-input::placeholder {
+    color: #a5b0c0;
+  }
+
+  .reg-input:hover {
+    border-color: #c7d7eb;
+    background: #fff;
+  }
+
+  .reg-input:focus {
+    background: #fff;
+    border-color: #1883ed;
+    box-shadow: 0 0 0 4px rgba(24,131,237,.10);
+    transform: translateY(-1px);
+  }
+
+  .reg-input-wrap:focus-within .reg-input-icon {
+    color: #0878e8;
+  }
+
+  .reg-hint {
+    display: block;
+    font-size: 10px;
+    line-height: 1.6;
+    color: #94a3b8;
+    margin-top: 7px;
+  }
+
+  .reg-password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    color: #96a4b7;
+    padding: 8px;
+    cursor: pointer;
+    border-radius: 8px;
+    transition: .2s;
+  }
+
+  .reg-password-toggle:hover {
+    color: #0878e8;
+    background: #edf5ff;
+  }
+
+  .reg-password-input {
+    padding-right: 45px;
+  }
+
+  .reg-password-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+  }
+
+  /* Password strength indicator */
+  .reg-strength {
+    display: flex;
+    gap: 5px;
+    margin-top: 9px;
+  }
+
+  .reg-strength-bar {
+    flex: 1;
+    height: 4px;
+    border-radius: 20px;
+    background: #e9eef5;
+    transition: background .25s;
+  }
+
+  .reg-strength-text {
+    font-size: 10px;
+    color: #94a3b8;
+    margin-top: 6px;
+  }
+
+  /* ERROR */
+  .reg-error {
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    border-radius: 13px;
+    background: #fff1f2;
+    border: 1px solid #ffd9dd;
+    color: #d93848;
+    font-size: 12px;
+    line-height: 1.5;
+    animation: regShake .4s ease;
+  }
+
+  /* BUTTON */
+  .reg-submit {
+    width: 100%;
+    height: 52px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: none;
+    border-radius: 14px;
+    color: white;
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+    overflow: hidden;
+    background: linear-gradient(110deg, #0878e8, #1765d8);
+    box-shadow: 0 8px 22px rgba(8,120,232,.23);
+    transition: transform .25s, box-shadow .25s;
+    margin-top: 5px;
+  }
+
+  .reg-submit::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent, rgba(255,255,255,.24), transparent);
+    transform: translateX(-120%);
+    transition: transform .65s;
+  }
+
+  .reg-submit:hover::before {
+    transform: translateX(120%);
+  }
+
+  .reg-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 27px rgba(8,120,232,.30);
+  }
+
+  .reg-submit:active {
+    transform: scale(.985);
+  }
+
+  .reg-submit-arrow {
+    transition: transform .25s;
+  }
+
+  .reg-submit:hover .reg-submit-arrow {
+    transform: translateX(5px);
+  }
+
+  .reg-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 21px 0;
+    color: #b0bac8;
+    font-size: 10px;
+  }
+
+  .reg-divider::before,
+  .reg-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #edf0f5;
+  }
+
+  .reg-login-link {
+    text-align: center;
+    font-size: 12px;
+    color: #8996a8;
+  }
+
+  .reg-login-link a {
+    color: #0878e8;
+    font-weight: 800;
+    text-decoration: none;
+    transition: .2s;
+  }
+
+  .reg-login-link a:hover {
+    color: #0458b3;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .reg-security {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 21px;
+    font-size: 10px;
+    color: #a1adbc;
+    line-height: 1.6;
+    text-align: center;
+  }
+
+  .reg-security i {
+    color: #26a879;
+  }
+
+  .reg-copyright {
+    position: absolute;
+    bottom: 16px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 10px;
+    color: #b0bac8;
+  }
+
+  /* ANIMATION */
+  @keyframes regFadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes regFadeDown {
+    from { opacity: 0; transform: translateY(-18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes regAppear {
+    from { opacity: 0; transform: translateY(30px) scale(.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes regGlow {
+    from { transform: translate(0,0) scale(.9); }
+    to { transform: translate(-50px,50px) scale(1.2); }
+  }
+
+  @keyframes regRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes regShake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+
+  /* TABLET */
+  @media (max-width: 1024px) {
+    .register-page {
+      grid-template-columns: .9fr 1.1fr;
+    }
+
+    .register-hero {
+      padding: 38px 6%;
+    }
+
+    .reg-hero-title {
+      font-size: 42px;
+    }
+
+    .register-main {
+      padding: 35px 22px;
+    }
+
+    .reg-card {
+      padding: 23px;
+    }
+  }
+
+  /* MOBILE */
+  @media (max-width: 760px) {
+    .register-page {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .register-hero {
+      min-height: auto;
+      padding: 24px 24px 30px;
+      border-radius: 0 0 28px 28px;
+    }
+
+    .reg-logo {
+      width: 51px;
+      height: 51px;
+      border-radius: 14px;
+    }
+
+    .reg-school-name {
+      font-size: 15px;
+    }
+
+    .reg-school-tag {
+      font-size: 10px;
+    }
+
+    .reg-hero-content {
+      margin: 35px 0 0;
+    }
+
+    .reg-badge {
+      font-size: 10px;
+      margin-bottom: 15px;
+      padding: 8px 12px;
+    }
+
+    .reg-hero-title {
+      font-size: clamp(29px, 8vw, 43px);
+      letter-spacing: -1.3px;
+    }
+
+    .reg-hero-description {
+      font-size: 13px;
+      line-height: 1.75;
+      margin-top: 13px;
+    }
+
+    .reg-benefits {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 19px;
+    }
+
+    .reg-benefit {
+      padding: 9px 11px;
+      border-radius: 11px;
+    }
+
+    .reg-benefit-icon {
+      width: 30px;
+      height: 30px;
+      font-size: 13px;
+      border-radius: 9px;
+    }
+
+    .reg-benefit strong {
+      font-size: 11px;
+    }
+
+    .reg-benefit small {
+      display: none;
+    }
+
+    .reg-hero-footer {
+      display: none;
+    }
+
+    .reg-watermark {
+      width: 250px;
+      right: -90px;
+      top: 55%;
+    }
+
+    .reg-circle-one {
+      width: 300px;
+      height: 300px;
+      right: -180px;
+      top: 10%;
+    }
+
+    .reg-circle-two {
+      width: 400px;
+      height: 400px;
+      right: -230px;
+      top: 0;
+    }
+
+    .register-main {
+      flex: 1;
+      min-height: 600px;
+      padding: 34px 21px 60px;
+      background: #f7f9fc;
+    }
+
+    .register-container {
+      max-width: 480px;
+    }
+
+    .reg-heading {
+      font-size: 31px;
+    }
+
+    .reg-welcome {
+      margin-bottom: 22px;
+    }
+
+    .reg-card {
+      padding: 22px 19px;
+      border-radius: 20px;
+    }
+
+    .reg-password-row {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .reg-field {
+      margin-bottom: 15px;
+    }
+
+    .reg-input {
+      height: 50px;
+    }
+
+    .reg-copyright {
+      bottom: 13px;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .register-hero {
+      padding: 20px 18px 26px;
+    }
+
+    .reg-hero-title {
+      font-size: 29px;
+    }
+
+    .register-main {
+      padding-left: 15px;
+      padding-right: 15px;
+    }
+
+    .reg-card {
+      padding: 19px 15px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .register-page *,
+    .register-page *::before,
+    .register-page *::after {
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .01ms !important;
+    }
+  }
+</style>
+
+<main class="register-page">
+
+  <!-- LEFT PANEL -->
+  <section class="register-hero">
+
+    <div class="reg-glow reg-glow-one"></div>
+    <div class="reg-glow reg-glow-two"></div>
+    <div class="reg-circle reg-circle-one"></div>
+    <div class="reg-circle reg-circle-two"></div>
+
+    <img src="/images/logo.png" alt="" class="reg-watermark">
+
+    <!-- Branding -->
+    <div class="reg-brand">
+      <img src="/images/logo.png" alt="Logo SMP Negeri 2 Dukuhwaru" class="reg-logo">
+      <div>
+        <div class="reg-school-name">SMP Negeri 2 Dukuhwaru</div>
+        <div class="reg-school-tag">CERDAS · MAJU · KOMPETITIF</div>
+      </div>
+    </div>
+
+    <!-- Hero -->
+    <div class="reg-hero-content">
+
+      <div class="reg-badge">
+        <span class="reg-badge-dot"></span>
+        BERGABUNG DENGAN KOMUNITAS
+      </div>
+
+      <h1 class="reg-hero-title">
+        Mulai perjalanan
+        <span class="reg-highlight">digitalmu</span>
+        bersama sekolah.
+      </h1>
+
+      <p class="reg-hero-description">
+        Buat akun dan jadilah bagian dari komunitas digital sekolah.
+        Berbagi ide, membangun pertemanan, dan menciptakan
+        pengalaman sekolah yang lebih seru.
+      </p>
+
+      <div class="reg-benefits">
+
+        <div class="reg-benefit">
+          <div class="reg-benefit-icon">
+            <i class="fa-solid fa-users"></i>
+          </div>
+          <div>
+            <strong>Komunitas sekolah</strong>
+            <small>Terhubung dengan warga sekolah</small>
+          </div>
+        </div>
+
+        <div class="reg-benefit">
+          <div class="reg-benefit-icon">
+            <i class="fa-solid fa-bolt"></i>
+          </div>
+          <div>
+            <strong>Aktivitas realtime</strong>
+            <small>Update dan komunikasi cepat</small>
+          </div>
+        </div>
+
+        <div class="reg-benefit">
+          <div class="reg-benefit-icon">
+            <i class="fa-solid fa-lightbulb"></i>
+          </div>
+          <div>
+            <strong>Ekspresikan kreativitas</strong>
+            <small>Bagikan momen dan karya</small>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Hero footer -->
+    <div class="reg-hero-footer">
+      <div class="reg-footer-line"></div>
+      <p>Ciptakan koneksi. Bagikan inspirasi. Tumbuh bersama.</p>
+    </div>
+
+  </section>
+
+
+  <!-- RIGHT PANEL -->
+  <section class="register-main">
+
+    <div class="register-container">
+
+      <!-- Heading -->
+      <div class="reg-welcome">
+        <div class="reg-mini-badge">
+          <i class="fa-solid fa-user-plus"></i>
+          CREATE YOUR ACCOUNT
+        </div>
+
+        <h2 class="reg-heading">Buat akun baru</h2>
+
+        <p class="reg-subheading">
+          Lengkapi informasi di bawah untuk bergabung dengan portal sekolah.
+        </p>
+      </div>
+
+      <!-- Register card -->
+      <div class="reg-card">
+
+        <% if (error) { %>
+          <div role="alert" class="reg-error">
+            <i class="fa-solid fa-circle-exclamation mr-2"></i>
+            <%= error %>
+          </div>
+        <% } %>
+
+        <form action="/register" method="post" id="registerForm">
+
+          <!-- Name -->
+          <div class="reg-field">
+            <label for="name" class="reg-label">Nama lengkap</label>
+
+            <div class="reg-input-wrap">
+              <i class="fa-solid fa-id-card reg-input-icon"></i>
+              <input
+                id="name"
+                name="name"
+                value="<%= values.name || '' %>"
+                type="text"
+                required
+                minlength="2"
+                maxlength="40"
+                autocomplete="name"
+                placeholder="Nama lengkap kamu"
+                class="reg-input"
+              >
+            </div>
+          </div>
+
+          <!-- Username -->
+          <div class="reg-field">
+            <label for="username" class="reg-label">Username</label>
+
+            <div class="reg-input-wrap">
+              <i class="fa-solid fa-at reg-input-icon"></i>
+              <input
+                id="username"
+                name="username"
+                value="<%= values.username || '' %>"
+                type="text"
+                required
+                pattern="[a-zA-Z0-9_.]{3,20}"
+                maxlength="20"
+                autocomplete="username"
+                placeholder="Buat username unik"
+                class="reg-input"
+              >
+            </div>
+
+            <span class="reg-hint">
+              3–20 karakter: huruf, angka, titik, atau garis bawah.
+            </span>
+          </div>
+
+          <!-- Role / Class -->
+          <div class="reg-field">
+            <label for="role" class="reg-label">Kelas / status</label>
+
+            <div class="reg-input-wrap">
+              <i class="fa-solid fa-school reg-input-icon"></i>
+              <input
+                id="role"
+                name="role"
+                value="<%= values.role && values.role !== 'Siswa' ? values.role : '' %>"
+                list="roles"
+                maxlength="30"
+                placeholder="Contoh: Kelas 9A"
+                class="reg-input"
+              >
+            </div>
+
+            <datalist id="roles">
+              <option value="Kelas 7A">
+              <option value="Kelas 7B">
+              <option value="Kelas 8A">
+              <option value="Kelas 8B">
+              <option value="Kelas 9A">
+              <option value="Kelas 9B">
+              <option value="OSIS">
+              <option value="Guru">
+            </datalist>
+
+            <span class="reg-hint">
+              Masukkan kelas atau statusmu di sekolah.
+            </span>
+          </div>
+
+          <!-- Password -->
+          <div class="reg-password-row">
+
+            <div class="reg-field">
+              <label for="password" class="reg-label">Kata sandi</label>
+
+              <div class="reg-input-wrap">
+                <i class="fa-solid fa-lock reg-input-icon"></i>
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  required
+                  minlength="6"
+                  autocomplete="new-password"
+                  placeholder="Minimal 6 karakter"
+                  class="reg-input reg-password-input"
+                >
+                <button
+                  type="button"
+                  class="reg-password-toggle"
+                  data-toggle-password="password"
+                  aria-label="Tampilkan kata sandi"
+                >
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+
+              <!-- Strength -->
+              <div class="reg-strength" id="strengthBars">
+                <span class="reg-strength-bar"></span>
+                <span class="reg-strength-bar"></span>
+                <span class="reg-strength-bar"></span>
+                <span class="reg-strength-bar"></span>
+              </div>
+              <p class="reg-strength-text" id="strengthText">
+                Buat kata sandi yang mudah kamu ingat.
+              </p>
+            </div>
+
+            <div class="reg-field">
+              <label for="confirm" class="reg-label">Ulangi kata sandi</label>
+
+              <div class="reg-input-wrap">
+                <i class="fa-solid fa-shield reg-input-icon"></i>
+                <input
+                  id="confirm"
+                  name="confirm"
+                  type="password"
+                  required
+                  minlength="6"
+                  autocomplete="new-password"
+                  placeholder="Ulangi kata sandi"
+                  class="reg-input reg-password-input"
+                >
+                <button
+                  type="button"
+                  class="reg-password-toggle"
+                  data-toggle-password="confirm"
+                  aria-label="Tampilkan konfirmasi kata sandi"
+                >
+                  <i class="fa-solid fa-eye"></i>
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Submit -->
+          <button type="submit" class="reg-submit">
+            <span>Daftar dan masuk</span>
+            <i class="fa-solid fa-arrow-right reg-submit-arrow"></i>
+          </button>
+
+        </form>
+
+        <div class="reg-divider">ATAU</div>
+
+        <p class="reg-login-link">
+          Sudah punya akun?
+          <a href="/login">
+            Masuk ke akun
+            <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-xs"></i>
+          </a>
+        </p>
+
+      </div>
+
+      <!-- Security -->
+      <div class="reg-security">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span>Jaga kerahasiaan akun dan data pribadimu.</span>
+      </div>
+
+    </div>
+
+    <div class="reg-copyright">
+      © <%= new Date().getFullYear() %> SMP Negeri 2 Dukuhwaru · Digital School Platform
+    </div>
+
+  </section>
+
+</main>
+
+
+<script>
+  // ===== SHOW / HIDE PASSWORD =====
+  document.querySelectorAll('[data-toggle-password]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      const targetId = button.dataset.togglePassword;
+      const input = document.getElementById(targetId);
+      const icon = button.querySelector('i');
+
+      if (!input || !icon) return;
+
+      const show = input.type === 'password';
+
+      input.type = show ? 'text' : 'password';
+
+      icon.classList.toggle('fa-eye', !show);
+      icon.classList.toggle('fa-eye-slash', show);
+
+      button.setAttribute(
+        'aria-label',
+        show ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'
+      );
+    });
+  });
+
+
+  // ===== PASSWORD STRENGTH INDICATOR =====
+  const regPassword = document.getElementById('password');
+  const strengthBars = document.querySelectorAll('.reg-strength-bar');
+  const strengthText = document.getElementById('strengthText');
+
+  if (regPassword) {
+    regPassword.addEventListener('input', function () {
+      const value = regPassword.value;
+      let score = 0;
+
+      if (value.length >= 6) score++;
+      if (value.length >= 8) score++;
+      if (/[A-Z]/.test(value) && /[a-z]/.test(value)) score++;
+      if (/[0-9]/.test(value) || /[^a-zA-Z0-9]/.test(value)) score++;
+
+      const labels = [
+        'Buat kata sandi yang mudah kamu ingat.',
+        'Kata sandi lemah',
+        'Kata sandi cukup',
+        'Kata sandi bagus',
+        'Kata sandi kuat'
+      ];
+
+      const colors = [
+        '#e9eef5',
+        '#ef6464',
+        '#f4b740',
+        '#41a7ef',
+        '#28b77b'
+      ];
+
+      strengthBars.forEach(function (bar, index) {
+        bar.style.background =
+          index < score ? colors[score] : '#e9eef5';
+      });
+
+      if (strengthText) {
+        strengthText.textContent =
+          value.length === 0 ? labels[0] : labels[score];
+        strengthText.style.color =
+          value.length === 0 ? '#94a3b8' : colors[score];
+      }
+    });
+  }
+
+
+  // ===== CONFIRM PASSWORD VALIDATION =====
+  const registerForm = document.getElementById('registerForm');
+  const confirmPassword = document.getElementById('confirm');
+
+  if (registerForm && confirmPassword && regPassword) {
+    registerForm.addEventListener('submit', function (event) {
+      if (regPassword.value !== confirmPassword.value) {
+        event.preventDefault();
+
+        confirmPassword.setCustomValidity('Kata sandi tidak cocok.');
+        confirmPassword.reportValidity();
+      } else {
+        confirmPassword.setCustomValidity('');
+      }
+    });
+
+    confirmPassword.addEventListener('input', function () {
+      confirmPassword.setCustomValidity('');
+    });
+  }
+
+
+  // ===== INPUT FOCUS EFFECT =====
+  document.querySelectorAll('.reg-input').forEach(function (input) {
+    input.addEventListener('focus', function () {
+      input.closest('.reg-input-wrap')?.classList.add('is-focused');
+    });
+
+    input.addEventListener('blur', function () {
+      input.closest('.reg-input-wrap')?.classList.remove('is-focused');
+    });
+  });
+</script>
+
+<%- include('partials/footer', { bare: true }) %>
+

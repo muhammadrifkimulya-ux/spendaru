@@ -1,0 +1,24 @@
+<%- include('partials/header', { title: 'Notifikasi' }) %>
+<%- include('partials/sidebar') %>
+<div class="mx-auto max-w-xl space-y-4">
+  <div class="reveal sx-hero">
+    <i class="sx-ring2"></i>
+    <img src="/images/logo.png" alt="" class="sx-wm">
+    <span class="sx-badge"><i class="dot"></i>AKTIVITAS TERBARU</span>
+    <h1 class="sx-hero-title mt-3 text-[28px]">Notifikasi</h1>
+    <p class="sx-hero-sub mt-1">Suka dan komentar di postinganmu muncul di sini.</p>
+  </div>
+  <% if (!items.length) { %>
+    <div class="reveal sx-dash"><div class="sx-dash-icon"><i class="fa-regular fa-bell"></i></div><b>Belum ada notifikasi.</b><small>Suka dan komentar di postinganmu akan muncul di sini.</small></div>
+  <% } %>
+  <ul class="space-y-2.5">
+    <% items.forEach(function(n){ %>
+      <li class="reveal"><a href="/post/<%= n.postId %>" class="sx-card sx-lift group flex items-center gap-3.5 p-4">
+        <span class="sx-ic <%= n.icon === 'fa-heart' ? 'red' : '' %>"><i class="fa-solid <%= n.icon %>"></i></span>
+        <span class="flex-1 text-sm font-medium text-[color:var(--sx-text)] leading-relaxed"><%= n.text %><span class="block text-xs font-normal text-[color:var(--sx-muted)] mt-0.5"><i class="fa-regular fa-clock mr-1"></i><%= timeAgo(n.at) %></span></span>
+        <i class="fa-solid fa-chevron-right text-xs text-[color:var(--sx-muted)] transition-transform group-hover:translate-x-1 group-hover:text-[color:var(--sx-blue)]"></i>
+      </a></li>
+    <% }) %>
+  </ul>
+</div>
+<%- include('partials/footer') %>

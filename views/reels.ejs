@@ -1,0 +1,66 @@
+<%- include('partials/header', { title: 'Reels' }) %>
+<%- include('partials/sidebar') %>
+<% if (!reels.length) { %>
+  <div class="mx-auto max-w-md py-10">
+    <div class="reveal sx-dash !py-12">
+      <div class="sx-dash-icon !w-20 !h-20 !text-3xl"><i class="fa-solid fa-clapperboard"></i></div>
+      <b class="!text-lg">Belum ada video.</b>
+      <small>Unggah video dari beranda, nanti tampil di sini seperti Reels.</small>
+      <a href="/feed" class="sx-btn mt-5 !px-6">Ke beranda<i class="fa-solid fa-arrow-right arrow text-xs"></i></a>
+    </div>
+  </div>
+<% } else { %>
+<style>
+  .reel-bg { background: #02101f; }
+  @media (min-width: 1024px) {
+    .reel-bg { background: radial-gradient(circle at 15% 15%, rgba(41,151,255,.35) 0%, transparent 40%), radial-gradient(circle at 90% 80%, rgba(13,85,166,.45) 0%, transparent 40%), linear-gradient(145deg, #0b83f4, #063263 75%, #041c38); }
+  }
+  .reel-shell { box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 30px 80px rgba(2,20,45,.45); }
+  @media (min-width: 1024px) { .reel-shell { border-radius: 28px; overflow: hidden; height: calc(100% - 28px) !important; margin-top: 14px; } }
+  .reel-cap { background: linear-gradient(to top, rgba(4,28,56,.92), rgba(4,28,56,.45) 55%, transparent); }
+  .reel-act i { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.2); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); transition: transform .25s cubic-bezier(.2,.8,.2,1), background .25s; }
+  .reel-act:hover i { transform: scale(1.1); background: rgba(255,255,255,.26); }
+  .reel-act:active i { transform: scale(.9); }
+  .reel-act[aria-pressed="true"] i { animation: sxPop .45s cubic-bezier(.2,.8,.2,1); }
+  .reel-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); backdrop-filter: blur(10px); font-size: 11px; font-weight: 700; letter-spacing: .6px; }
+  .reel-tag { display: inline-block; margin-top: 8px; padding: 3px 10px; border-radius: 999px; background: rgba(247,201,72,.2); color: #ffe38a; font-size: 12px; font-weight: 800; }
+  .reel-rise { animation: sxRise .7s cubic-bezier(.2,.8,.2,1) both; }
+</style>
+<div class="reel-bg -mx-3 sm:-mx-5 -mt-5 -mb-28 lg:-mb-8 h-[calc(100dvh-3.5rem)] flex justify-center">
+  <div class="reels reel-shell no-scrollbar w-full max-w-[440px] h-full bg-black">
+    <% reels.forEach(function(r){ %>
+      <section class="reel relative h-full w-full" data-post="<%= r.id %>">
+        <video src="<%= r.video.url %>" class="absolute inset-0 w-full h-full object-contain" loop playsinline muted preload="metadata" data-autoplay data-reel></video>
+        <div class="absolute top-3 left-3 right-3 flex items-center justify-between text-white pointer-events-none">
+          <span class="reel-chip"><img src="/images/logo-kecil.png" alt="" class="w-4 h-4 object-contain">REELS SMPN 2</span>
+        </div>
+        <div class="reel-cap reel-rise absolute inset-x-0 bottom-0 p-4 pb-24 lg:pb-8 text-white pr-20">
+          <a href="/profile/<%= r.author.username %>" class="inline-flex items-center gap-2.5"><span class="sx-avatar-ring"><%- avatar(r.author, 'w-9 h-9 text-sm') %></span><span class="font-bold text-sm"><%= r.author.name %><%- verified(r.author) %></span></a>
+          <% if (r.text) { %><p class="mt-2.5 text-sm break-words line-clamp-3 leading-relaxed text-blue-50"><%= r.text %></p><% } %>
+          <% if (r.tag) { %><span class="reel-tag"><%= r.tag %></span><% } %>
+        </div>
+        <div class="absolute right-3 bottom-28 lg:bottom-10 flex flex-col items-center gap-4 text-white">
+          <button type="button" data-like="<%= r.id %>" data-keep-class="text-2xl" aria-pressed="<%= r.liked %>" class="reel-act flex flex-col items-center text-xs font-bold gap-1"><i class="<%= r.liked ? 'fa-solid text-brand-red' : 'fa-regular' %> fa-heart text-2xl"></i><span data-like-count><%= r.likes.length %></span></button>
+          <a href="/post/<%= r.id %>" class="reel-act flex flex-col items-center text-xs font-bold gap-1"><i class="fa-regular fa-comment text-2xl"></i><%= r.comments.length %></a>
+          <button type="button" data-share="<%= r.id %>" class="reel-act" aria-label="Bagikan"><i class="fa-regular fa-paper-plane text-2xl"></i></button>
+          <button type="button" id="muteBtn-<%= r.id %>" data-mute class="reel-act" aria-label="Suara"><i class="fa-solid fa-volume-xmark text-2xl"></i></button>
+        </div>
+      </section>
+    <% }) %>
+  </div>
+</div>
+<script>
+  window.addEventListener('DOMContentLoaded', function () {
+    var muted = true;
+    document.querySelectorAll('[data-mute]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        muted = !muted;
+        document.querySelectorAll('[data-reel]').forEach(function (v) { v.muted = muted; });
+        document.querySelectorAll('[data-mute] i').forEach(function (i) { i.className = 'fa-solid ' + (muted ? 'fa-volume-xmark' : 'fa-volume-high') + ' text-2xl'; });
+      });
+    });
+    document.querySelectorAll('[data-reel]').forEach(function (v) { v.addEventListener('click', function () { v.paused ? v.play() : v.pause(); }); });
+  });
+</script>
+<% } %>
+<%- include('partials/footer') %>

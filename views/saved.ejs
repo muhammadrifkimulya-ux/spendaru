@@ -1,0 +1,16 @@
+<%- include('partials/header', { title: 'Tersimpan' }) %>
+<%- include('partials/sidebar') %>
+<div class="mx-auto max-w-[640px] space-y-4">
+  <div class="reveal sx-hero">
+    <i class="sx-ring2"></i>
+    <img src="/images/logo.png" alt="" class="sx-wm">
+    <span class="sx-badge"><i class="dot"></i>KOLEKSI PRIBADI</span>
+    <h1 class="sx-hero-title mt-3 text-[28px]">Tersimpan</h1>
+    <p class="sx-hero-sub mt-1">Postingan yang kamu tandai tersimpan di sini, siap dibuka kapan saja.</p>
+  </div>
+  <% if (total === 0) { %>
+    <div class="reveal sx-dash"><div class="sx-dash-icon"><i class="fa-regular fa-bookmark"></i></div><b>Belum ada postingan tersimpan.</b><small>Ketuk ikon penanda di postingan untuk menyimpannya.</small></div>
+  <% } %>
+  <div id="posts" class="space-y-4" data-infinite data-query="saved=1&back=%2Fsaved" data-next="<%= next %>" data-done="<%= done %>"><%- postsHtml %></div>
+</div>
+<%- include('partials/footer') %>

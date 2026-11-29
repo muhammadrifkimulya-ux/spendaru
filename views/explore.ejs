@@ -1,0 +1,50 @@
+<%- include('partials/header', { title: 'Jelajah' }) %>
+<%- include('partials/sidebar') %>
+<div class="mx-auto max-w-4xl space-y-5">
+
+  <div class="reveal sx-hero">
+    <i class="sx-ring2"></i>
+    <img src="/images/logo.png" alt="" class="sx-wm">
+    <span class="sx-badge"><i class="dot"></i>JELAJAH SEKOLAH</span>
+    <h1 class="sx-hero-title mt-3 text-[28px] sm:text-[34px]">Temukan <span class="sx-hl">momen &amp; teman</span> baru.</h1>
+    <form action="/explore" method="get" class="relative mt-4 max-w-xl" role="search">
+      <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+      <input type="search" name="q" value="<%= searchTerm %>" maxlength="60" placeholder="Cari foto, video, tagar, atau orang" aria-label="Cari" class="w-full h-12 pl-11 pr-4 rounded-2xl bg-white/95 text-slate-800 placeholder:text-slate-400 border border-white/40 outline-none focus:ring-4 focus:ring-white/30 transition-shadow">
+    </form>
+  </div>
+
+  <nav class="reveal flex gap-2 overflow-x-auto no-scrollbar py-1 px-0.5" aria-label="Tagar">
+    <% TAGS.forEach(function(t){ %><a href="/feed?tag=<%= encodeURIComponent(t) %>" class="sx-chip"><%= t %></a><% }) %>
+  </nav>
+
+  <section class="reveal">
+    <h2 class="sx-title text-lg mb-3 flex items-center gap-2"><span class="w-1.5 h-5 rounded-full bg-[color:var(--sx-gold)]"></span><%= searchTerm ? 'Orang yang cocok' : 'Warga sekolah' %></h2>
+    <% if (!people.length) { %><p class="text-sm text-[color:var(--sx-muted)]">Tidak ada pengguna yang cocok.</p><% } %>
+    <ul class="flex gap-3 overflow-x-auto no-scrollbar pb-3 pt-1 px-0.5">
+      <% people.forEach(function(u, i){ %>
+        <li class="sx-rise" style="--i:<%= Math.min(i, 8) %>"><a href="/profile/<%= u.username %>" class="sx-card sx-lift block w-28 p-3.5 text-center">
+          <span class="flex justify-center"><span class="sx-avatar-ring"><%- avatar(u, 'w-14 h-14 text-lg') %></span></span>
+          <span class="block mt-2.5 text-sm font-bold truncate text-[color:var(--sx-ink)]"><%= u.name.split(' ')[0] %><%- verified(u) %></span>
+          <span class="block text-xs text-[color:var(--sx-muted)] truncate"><%= u.role %></span></a></li>
+      <% }) %>
+    </ul>
+  </section>
+
+  <section class="reveal">
+    <h2 class="sx-title text-lg mb-3 flex items-center gap-2"><span class="w-1.5 h-5 rounded-full bg-[color:var(--sx-gold)]"></span>Foto dan video</h2>
+    <% if (!items.length) { %>
+      <div class="sx-dash"><div class="sx-dash-icon"><i class="fa-regular fa-images"></i></div><b>Belum ada foto atau video.</b><small>Unggah yang pertama dari beranda.</small></div>
+    <% } %>
+    <div class="grid grid-cols-3 gap-1.5 sm:gap-3">
+      <% items.forEach(function(it, i){ %>
+        <a href="/post/<%= it.id %>" class="group sx-tile sx-rise" style="--i:<%= Math.min(i, 12) %>">
+          <% if (it.m.kind === 'image') { %><img src="<%= it.m.url %>" alt="" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+          <% } else { %><video src="<%= it.m.url %>#t=0.1" preload="metadata" muted playsinline class="w-full h-full object-cover"></video><% } %>
+          <% if (it.m.kind === 'video') { %><i class="fa-solid fa-play absolute top-2 right-2 text-white drop-shadow"></i><% } else if (it.multi) { %><i class="fa-solid fa-clone absolute top-2 right-2 text-white drop-shadow"></i><% } %>
+          <span class="absolute inset-0 bg-gradient-to-t from-[#062b57]/80 via-[#062b57]/30 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end justify-center pb-3 gap-4 text-white text-xs sm:text-sm font-bold"><span><i class="fa-solid fa-heart mr-1"></i><%= it.likes %></span><span><i class="fa-solid fa-comment mr-1"></i><%= it.comments %></span></span>
+        </a>
+      <% }) %>
+    </div>
+  </section>
+</div>
+<%- include('partials/footer') %>

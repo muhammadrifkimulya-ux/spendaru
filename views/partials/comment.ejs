@@ -1,0 +1,7 @@
+<div class="flex gap-2.5" data-comment>
+  <a href="/profile/<%= c.author.username %>" class="shrink-0"><%- avatar(c.author, 'w-8 h-8 text-xs') %></a>
+  <div class="sx-bubble min-w-0 px-3.5 py-2">
+    <p class="text-sm leading-tight"><a href="/profile/<%= c.author.username %>" class="font-bold text-[color:var(--sx-ink)] hover:text-[color:var(--sx-blue)] transition-colors"><%= c.author.name %></a><%- verified(c.author) %> <span class="text-xs text-[color:var(--sx-muted)] ml-1"><%= timeAgo(c.createdAt) %></span></p>
+    <p class="text-sm mt-0.5 break-words text-[color:var(--sx-text)]"><%= c.text %></p>
+  </div>
+</div>

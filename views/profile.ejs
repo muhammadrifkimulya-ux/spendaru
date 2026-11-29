@@ -1,0 +1,128 @@
+<%- include('partials/header', { title: profile.name }) %>
+<%- include('partials/sidebar') %>
+<div class="mx-auto max-w-[680px] space-y-4">
+  <% if (err) { %><p role="alert" class="px-4 py-3 rounded-2xl bg-red-50 dark:bg-red-950/40 border border-red-100 dark:border-red-900/50 text-brand-red text-sm font-semibold sx-rise"><i class="fa-solid fa-circle-exclamation mr-2"></i><%= err %></p><% } %>
+  <section class="reveal sx-card !rounded-[26px] overflow-hidden">
+    <div class="h-36 sm:h-52 relative overflow-hidden" style="background:#0B79E8">
+      <% if (profile.banner) { %>
+        <img src="<%= profile.banner %>" alt="Banner <%= profile.name %>" class="absolute inset-0 w-full h-full object-cover" data-lightbox>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#062b57]/55 via-transparent to-transparent pointer-events-none"></div>
+      <% } else { %>
+        <div class="absolute inset-0" style="background: radial-gradient(circle at 15% 15%, #2997ff 0%, transparent 38%), radial-gradient(circle at 90% 80%, #0d55a6 0%, transparent 40%), linear-gradient(145deg, #0b83f4, #063263 75%, #041c38)"></div>
+        <div class="absolute -top-24 -right-16 w-72 h-72 rounded-full bg-sky-400/30 blur-3xl" style="animation:sxGlow 9s ease-in-out infinite alternate"></div>
+        <div class="absolute -top-10 -right-24 w-80 h-80 rounded-full border border-white/10" style="animation:sxSpin 22s linear infinite"></div>
+        <img src="/images/logo-kecil.png" alt="" class="absolute right-4 -bottom-8 w-40 opacity-15" style="filter:grayscale(1) brightness(2)">
+      <% } %>
+      <div class="sx-shimmer-line absolute inset-x-0 bottom-0 !rounded-none"></div>
+    </div>
+    <div class="px-5 pb-5">
+      <div class="-mt-12 flex items-end justify-between gap-3">
+        <div class="rounded-full p-1 bg-[color:var(--sx-card)] shadow-lg sx-rise"><span class="sx-avatar-ring"><%- avatar(profile, 'w-24 h-24 text-3xl') %></span></div>
+        <% if (isOwn) { %>
+          <button type="button" id="openEdit" class="sx-btn-line !h-10 !rounded-xl"><i class="fa-solid fa-pen"></i>Edit profil</button>
+        <% } else { %>
+          <a href="/chat?u=<%= profile.id %>" class="sx-btn !h-10 !rounded-xl"><i class="fa-regular fa-comments"></i>Kirim pesan</a>
+        <% } %>
+      </div>
+      <h1 class="mt-3 sx-title text-2xl leading-tight"><%= profile.name %><%- verified(profile) %></h1>
+      <p class="text-sm text-[color:var(--sx-muted)] mt-1 flex flex-wrap items-center gap-2">@<%= profile.username %> <span class="sx-pill"><i class="fa-solid fa-graduation-cap"></i><%= profile.role %></span></p>
+      <p class="mt-3.5 whitespace-pre-line break-words text-[color:var(--sx-text)] leading-relaxed"><%= profile.bio || (isOwn ? 'Kamu belum menulis bio. Klik Edit profil untuk menambahkannya.' : 'Belum ada bio.') %></p>
+      <dl class="mt-5 grid grid-cols-2 gap-3 max-w-sm">
+        <div class="rounded-2xl p-3.5 bg-[color:var(--sx-field)] border border-[color:var(--sx-line)]"><dt class="text-xs font-semibold text-[color:var(--sx-muted)]"><i class="fa-regular fa-newspaper mr-1 text-[color:var(--sx-blue)]"></i>Postingan</dt><dd class="font-display text-2xl font-extrabold text-[color:var(--sx-ink)] mt-0.5"><%= count %></dd></div>
+        <div class="rounded-2xl p-3.5 bg-[color:var(--sx-field)] border border-[color:var(--sx-line)]"><dt class="text-xs font-semibold text-[color:var(--sx-muted)]"><i class="fa-regular fa-heart mr-1 text-brand-red"></i>Suka diterima</dt><dd class="font-display text-2xl font-extrabold text-[color:var(--sx-ink)] mt-0.5"><%= likesReceived %></dd></div>
+      </dl>
+    </div>
+    <div class="grid grid-cols-2 border-t border-[color:var(--sx-line)] text-sm font-bold" role="tablist">
+      <button type="button" role="tab" data-tab="posts" class="py-3.5 border-b-[3px] border-brand-blue text-brand-blue dark:text-sky-300 transition-colors hover:bg-[color:var(--sx-tint)]"><i class="fa-solid fa-table-list mr-1.5"></i>Postingan</button>
+      <button type="button" role="tab" data-tab="media" class="py-3.5 border-b-[3px] border-transparent text-slate-500 transition-colors hover:bg-[color:var(--sx-tint)]"><i class="fa-regular fa-images mr-1.5"></i>Media</button>
+    </div>
+  </section>
+
+  <div id="tab-posts">
+    <% if (count === 0) { %><div class="sx-dash"><div class="sx-dash-icon"><i class="fa-regular fa-newspaper"></i></div><b>Belum ada postingan.</b></div><% } %>
+    <div id="posts" class="space-y-4" data-infinite data-query="user=<%= profile.id %>&back=<%= encodeURIComponent('/profile/' + profile.username) %>" data-next="<%= next %>" data-done="<%= done %>"><%- postsHtml %></div>
+  </div>
+  <div id="tab-media" class="hidden">
+    <% if (!mediaItems.length) { %><div class="sx-dash"><div class="sx-dash-icon"><i class="fa-regular fa-images"></i></div><b>Belum ada foto atau video.</b></div><% } %>
+    <div class="grid grid-cols-3 gap-1.5 sm:gap-3">
+      <% mediaItems.forEach(function(it, i){ %>
+        <a href="/post/<%= it.id %>" class="sx-tile sx-rise" style="--i:<%= Math.min(i, 12) %>">
+          <% if (it.m.kind === 'image') { %><img src="<%= it.m.url %>" alt="" loading="lazy" class="w-full h-full object-cover"><% } else { %><video src="<%= it.m.url %>#t=0.1" preload="metadata" muted playsinline class="w-full h-full object-cover"></video><i class="fa-solid fa-play absolute top-2 right-2 text-white drop-shadow"></i><% } %>
+        </a>
+      <% }) %>
+    </div>
+  </div>
+</div>
+
+<% if (isOwn) { %>
+<dialog id="editDialog" class="w-[94vw] max-w-lg max-h-[92dvh] overflow-y-auto rounded-[26px] p-0 bg-[color:var(--sx-card)] border border-[color:var(--sx-line)] shadow-2xl">
+  <form action="/profile/edit" method="post" enctype="multipart/form-data" class="p-5 space-y-4">
+    <div class="flex items-center gap-3">
+      <span class="sx-ic"><i class="fa-solid fa-user-pen"></i></span>
+      <h2 class="sx-title text-xl flex-1">Edit profil</h2>
+      <button type="button" id="closeEdit" class="sx-iconbtn" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <span class="sx-line-gold"></span>
+
+    <div>
+      <p class="sx-label mb-1.5">Banner profil</p>
+      <label class="block relative h-28 rounded-2xl overflow-hidden bg-[color:var(--sx-field)] cursor-pointer border-2 border-dashed border-[#cddbee] dark:border-[#223555] hover:border-[color:var(--sx-blue)] transition-colors">
+        <img id="bannerPrev" src="<%= profile.banner %>" alt="" class="absolute inset-0 w-full h-full object-cover <%= profile.banner ? '' : 'hidden' %>">
+        <span class="absolute inset-0 grid place-items-center text-sm font-bold text-slate-600 dark:text-slate-200 bg-black/10"><span><i class="fa-regular fa-image mr-1.5"></i>Pilih dari galeri</span></span>
+        <input type="file" name="banner" accept="image/*" id="bannerInput" class="sr-only">
+      </label>
+      <label class="mt-1.5 inline-flex items-center gap-2 text-xs text-[color:var(--sx-muted)]"><input type="checkbox" name="removeBanner" value="1" class="accent-[#0B79E8]">Hapus banner</label>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <label class="relative w-20 h-20 shrink-0 cursor-pointer rounded-full overflow-hidden ring-2 ring-sky-400/40 hover:ring-brand-blue transition">
+        <span id="avatarWrap"><%- avatar(profile, 'w-20 h-20 text-2xl') %></span>
+        <span class="absolute inset-0 grid place-items-center bg-black/35 text-white"><i class="fa-solid fa-camera"></i></span>
+        <input type="file" name="avatar" accept="image/*" id="avatarInput" class="sr-only">
+      </label>
+      <div class="text-sm"><p class="font-bold text-[color:var(--sx-ink)]">Foto profil</p><p class="text-[color:var(--sx-muted)] text-xs">Ketuk lingkaran untuk memilih foto dari galeri.</p>
+        <label class="mt-1 inline-flex items-center gap-2 text-xs text-[color:var(--sx-muted)]"><input type="checkbox" name="removeAvatar" value="1" class="accent-[#0B79E8]">Hapus foto</label></div>
+    </div>
+
+    <label class="block sx-label">Nama lengkap
+      <input name="name" value="<%= profile.name %>" required minlength="2" maxlength="40" class="sx-input mt-1.5 !font-normal">
+    </label>
+    <label class="block sx-label">Kelas / status
+      <input name="role" value="<%= profile.role %>" maxlength="30" class="sx-input mt-1.5 !font-normal">
+    </label>
+    <label class="block sx-label">Bio
+      <textarea name="bio" rows="3" maxlength="200" class="sx-input mt-1.5 resize-none !font-normal"><%= profile.bio %></textarea>
+    </label>
+    <div class="flex justify-end gap-2 pt-1">
+      <button type="button" id="cancelEdit" class="sx-btn-line">Batal</button>
+      <button class="sx-btn">Simpan perubahan<i class="fa-solid fa-check text-xs"></i></button>
+    </div>
+  </form>
+</dialog>
+<% } %>
+<script>
+  window.addEventListener('DOMContentLoaded', function () {
+    var tabs = document.querySelectorAll('[data-tab]');
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        tabs.forEach(function (x) { var on = x === t; x.classList.toggle('border-brand-blue', on); x.classList.toggle('text-brand-blue', on); x.classList.toggle('dark:text-sky-300', on); x.classList.toggle('border-transparent', !on); x.classList.toggle('text-slate-500', !on); });
+        document.getElementById('tab-posts').classList.toggle('hidden', t.dataset.tab !== 'posts');
+        document.getElementById('tab-media').classList.toggle('hidden', t.dataset.tab !== 'media');
+        if (window.motion && window.motion.on()) window.gsap.from(t.dataset.tab === 'posts' ? '#tab-posts' : '#tab-media', { y: 14, opacity: 0, duration: .3 });
+      });
+    });
+    var dlg = document.getElementById('editDialog'); if (!dlg) return;
+    var open = function () { dlg.showModal(); if (window.motion && window.motion.on()) window.gsap.from(dlg.firstElementChild, { y: 24, opacity: 0, duration: .3, ease: 'power3.out' }); };
+    document.getElementById('openEdit').addEventListener('click', open);
+    ['closeEdit', 'cancelEdit'].forEach(function (id) { document.getElementById(id).addEventListener('click', function () { dlg.close(); }); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    document.getElementById('bannerInput').addEventListener('change', function (e) {
+      var f = e.target.files[0]; if (!f) return; var p = document.getElementById('bannerPrev'); p.src = URL.createObjectURL(f); p.classList.remove('hidden');
+    });
+    document.getElementById('avatarInput').addEventListener('change', function (e) {
+      var f = e.target.files[0]; if (!f) return; var w = document.getElementById('avatarWrap');
+      w.innerHTML = ''; var im = document.createElement('img'); im.src = URL.createObjectURL(f); im.className = 'w-20 h-20 rounded-full object-cover'; w.appendChild(im);
+    });
+  });
+</script>
+<%- include('partials/footer') %>

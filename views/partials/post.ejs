@@ -1,0 +1,78 @@
+<%
+  const back = typeof backUrl !== 'undefined' ? backUrl : '/feed';
+  const imgs = p.media.filter(function(m){ return m.kind === 'image'; });
+  const vids = p.media.filter(function(m){ return m.kind === 'video'; });
+  const auds = p.media.filter(function(m){ return m.kind === 'audio'; });
+  const files = p.media.filter(function(m){ return m.kind === 'file'; });
+  const hidden = Math.max(0, p.comments.length - 2);
+%>
+<article id="post-<%= p.id %>" data-post="<%= p.id %>" class="sx-card sx-post">
+  <div class="p-4 flex items-start gap-3">
+    <a href="/profile/<%= p.author.username %>" class="sx-avatar-ring"><%- avatar(p.author, 'w-11 h-11') %></a>
+    <div class="min-w-0 flex-1 leading-tight pt-0.5">
+      <a href="/profile/<%= p.author.username %>" class="font-bold text-[color:var(--sx-ink)] hover:text-[color:var(--sx-blue)] transition-colors"><%= p.author.name %></a><%- verified(p.author) %>
+      <p class="text-xs text-[color:var(--sx-muted)] mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+        <span>@<%= p.author.username %></span><% if (p.author.role) { %><span class="sx-pill"><%= p.author.role %></span><% } %><span><i class="fa-regular fa-clock mr-1 opacity-70"></i><%= timeAgo(p.createdAt) %></span>
+      </p>
+    </div>
+    <% if (p.author.id === me.id || me.isAdmin) { %>
+      <button type="button" data-delete-post="<%= p.id %>" class="w-9 h-9 rounded-xl text-[color:var(--sx-muted)] hover:text-brand-red hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors" aria-label="Hapus postingan"><i class="fa-regular fa-trash-can"></i></button>
+    <% } %>
+  </div>
+
+  <% if (p.text) { %><p class="px-4 pb-3 whitespace-pre-line break-words leading-relaxed text-[color:var(--sx-text)]"><%= p.text %></p><% } %>
+  <% if (p.tag) { %><div class="px-4 pb-3"><a href="/feed?tag=<%= encodeURIComponent(p.tag) %>" class="sx-tag"><%= p.tag %></a></div><% } %>
+
+  <% if (imgs.length) { %>
+    <div data-media class="relative grid gap-0.5 <%= imgs.length === 1 ? '' : 'grid-cols-2' %>">
+      <% imgs.slice(0, 4).forEach(function(m, i){ %>
+        <img src="<%= m.url %>" alt="Foto dari <%= p.author.name %>" loading="lazy" data-lightbox class="w-full cursor-zoom-in bg-slate-100 dark:bg-slate-800 object-cover <%= imgs.length === 1 ? 'max-h-[34rem]' : 'h-48 sm:h-64' %> <%= imgs.length === 3 && i === 0 ? 'row-span-2 h-full' : '' %>" onerror="this.remove()">
+      <% }) %>
+    </div>
+  <% } %>
+  <% vids.forEach(function(m){ %>
+    <div data-media class="relative bg-black"><video src="<%= m.url %>" class="w-full max-h-[34rem]" controls playsinline loop muted preload="metadata" data-autoplay></video></div>
+  <% }) %>
+  <% if (auds.length) { %>
+    <div class="px-4 pb-3 space-y-2">
+      <% auds.forEach(function(m){ %><div class="aplayer" data-src="<%= m.url %>" data-title="<%= m.name %>"></div><% }) %>
+    </div>
+  <% } %>
+  <% if (files.length) { %>
+    <div class="px-4 pb-3 space-y-2">
+      <% files.forEach(function(m){ %>
+        <a href="<%= m.url %>" download="<%= m.name %>" class="sx-lift flex items-center gap-3 p-3 rounded-2xl bg-[color:var(--sx-field)] border border-[color:var(--sx-line)]">
+          <span class="sx-ic"><i class="fa-solid fa-file-arrow-down"></i></span>
+          <span class="min-w-0 flex-1 leading-tight"><span class="block text-sm font-bold truncate text-[color:var(--sx-ink)]"><%= m.name %></span><span class="block text-xs text-[color:var(--sx-muted)] mt-0.5"><%= fmtSize(m.size) %></span></span>
+          <i class="fa-solid fa-download text-xs text-[color:var(--sx-muted)]"></i>
+        </a>
+      <% }) %>
+    </div>
+  <% } %>
+
+  <div class="px-2 py-1.5 flex items-center gap-0.5 border-t border-[color:var(--sx-line)]">
+    <button type="button" data-like="<%= p.id %>" aria-pressed="<%= p.liked %>" class="sx-act">
+      <i class="<%= p.liked ? 'fa-solid text-brand-red' : 'fa-regular' %> fa-heart"></i><span data-like-count><%= p.likes.length %></span><span class="sr-only">suka</span>
+    </button>
+    <button type="button" data-focus-comment="<%= p.id %>" class="sx-act">
+      <i class="fa-regular fa-comment"></i><span data-comment-count><%= p.comments.length %></span><span class="sr-only">komentar</span>
+    </button>
+    <button type="button" data-share="<%= p.id %>" class="sx-act" aria-label="Salin tautan"><i class="fa-regular fa-paper-plane"></i></button>
+    <button type="button" data-save="<%= p.id %>" aria-pressed="<%= p.saved %>" class="sx-act ml-auto" aria-label="Simpan"><i class="<%= p.saved ? 'fa-solid text-brand-gold' : 'fa-regular' %> fa-bookmark"></i></button>
+  </div>
+
+  <div class="sx-post-foot px-4 pb-4 pt-3 space-y-3">
+    <% if (hidden > 0) { %><button type="button" data-more-comments class="text-sm font-semibold text-[color:var(--sx-muted)] hover:text-[color:var(--sx-blue)] transition-colors">Lihat <%= hidden %> komentar lainnya</button><% } %>
+    <div data-comments class="space-y-3">
+      <% p.comments.forEach(function(c, i){ %>
+        <div class="<%= i < hidden ? 'hidden' : '' %>" data-old="<%= i < hidden ? 1 : 0 %>"><%- include('comment', { c: c }) %></div>
+      <% }) %>
+    </div>
+    <form data-comment-form="<%= p.id %>" class="flex gap-2">
+      <label class="flex-1 min-w-0"><span class="sr-only">Tulis komentar</span>
+        <input name="text" required maxlength="300" autocomplete="off" placeholder="Tulis komentar" class="sx-input sx-input-pill">
+      </label>
+      <button class="sx-btn sx-btn-sm !rounded-full !px-5">Kirim</button>
+    </form>
+  </div>
+</article>

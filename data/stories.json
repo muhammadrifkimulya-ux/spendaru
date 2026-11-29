@@ -1,0 +1,28 @@
+[
+  {
+    "id": "s1c13e51f75",
+    "userId": "u1",
+    "media": {
+      "url": "/uploads/ec052a10299d568b7885de07.mp4",
+      "kind": "video",
+      "name": "1000314832.mp4",
+      "size": 4918840
+    },
+    "caption": "#rifki",
+    "viewers": [],
+    "createdAt": "2026-11-29T11:40:23.639Z"
+  },
+  {
+    "id": "s82b5c4b77c",
+    "userId": "u1",
+    "media": {
+      "url": "/uploads/f50bc8319379ad6c175fc403.mp4",
+      "kind": "video",
+      "name": "1000316011.mp4",
+      "size": 23265910
+    },
+    "caption": "pacar aing",
+    "viewers": [],
+    "createdAt": "2026-11-29T11:41:28.746Z"
+  }
+]
